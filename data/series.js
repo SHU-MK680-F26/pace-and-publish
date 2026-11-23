@@ -52,8 +52,8 @@ window.PP.series = [
   {
     id: "imsa", short: "IMSA", name: "IMSA WeatherTech SportsCar Championship",
     desc: "North America's top sports car series, racing prototypes and GT cars together, including the 12 Hours of Sebring.",
-    site: "sportscar365.com", siteUrl: "https://sportscar365.com/category/imsa/iwsc/",
-    sourceNote: "imsa.com blocks automated reading, so IMSA news comes from sportscar365.com, the fallback source the team chose.",
+    site: "results.imsa.com", siteUrl: "https://results.imsa.com/",
+    sourceNote: "Schedules and results come from IMSA's official results service (results.imsa.com). imsa.com itself blocks automated reading, so IMSA headlines come from sportscar365.com, the fallback source the team chose.",
     photo: "imsa-sebring-2024", fetcher: "imsa"
   },
   {

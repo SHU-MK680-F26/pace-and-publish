@@ -51,7 +51,7 @@ archive/      the four original sites, unchanged, for reference
 | MotoGP | motogp.com | Weekend dates, line-ups, headlines (session times aren't readable) |
 | WEC | fiawec.com | Schedule, results by class, entry list, headlines |
 | NASCAR | cf.nascar.com (nascar.com's data host) | Cup schedule, session times, race results |
-| IMSA | sportscar365.com (fallback) | Headlines only: imsa.com blocks automated reading |
+| IMSA | results.imsa.com (official results service) + sportscar365.com | WeatherTech weekends, session times and class results; headlines from sportscar365.com (imsa.com blocks automated reading). Needs Python 3.10+ (TLS 1.3). Future weekends aren't listed until they happen |
 | IndyCar | indycar.com/Schedule | Race dates (times once published) |
 
 Gaps are labeled on the site, never filled with invented data. Hand-entered weekends go in `data/schedule-manual.js`.

@@ -32,7 +32,8 @@ import html
 # Hosts the script may read. Every series uses its own official site;
 # IMSA uses sportscar365.com because no imsa.com page can be read by a script (see README.md).
 ALLOWED = ("formula1.com", "f1academy.com", "fiaformulae.com", "motogp.com", "fiawec.com", "imsa.com",
-           "sportscar365.com", "nascar.com", "indycar.com")
+           "sportscar365.com", "nascar.com", "indycar.com",
+           "imsa.results.alkamelcloud.com")   # IMSA's official results service (results.imsa.com redirects here)
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
 _last = [0.0]
 REQUEST_LOG = []
@@ -1877,12 +1878,13 @@ def fetch_wec(season=None):
 # imsa
 # =====================================================================
 # IMSA parser.
-# No imsa.com page can be read by this script: www.imsa.com answers every request with a
-# Cloudflare browser check, and results.imsa.com redirects to imsa.results.alkamelcloud.com
-# over TLS 1.3 only. The client chose sportscar365.com as the fallback source (README.md).
-# sportscar365.com publishes WeatherTech news as an RSS feed, but no schedule, result tables
-# or entry lists in a form a script can read, so those stay empty and the page shows the
-# PRD's empty wording. Nothing is filled in from memory.
+# - Schedule and results: IMSA's official results service. results.imsa.com redirects to
+#   imsa.results.alkamelcloud.com, which only accepts TLS 1.3, so this needs Python 3.10+
+#   (it worked from 2026-11-23 on Python 3.15). It lists only events that have happened, so
+#   future weekends (the next season's calendar) still go in data/schedule-manual.js.
+# - Headlines: www.imsa.com answers scripts with a Cloudflare check (403), so news comes from
+#   sportscar365.com's WeatherTech RSS feed, the fallback the team chose (README.md).
+# Nothing is filled in from memory.
 import email.utils as _imsa_email_utils
 import xml.etree.ElementTree as _imsa_ET
 
@@ -1892,7 +1894,180 @@ _IMSA_HIRING = ("lands", "signs", "joins", "steps up", "return to", "returns to"
                 "confirmed", "confirms", "seat", "drive", "replacement", "switches to", "named")
 
 
-def fetch_imsa():
+# --- IMSA official results (results.imsa.com, run by Al Kamel Systems) ---------------
+# results.imsa.com redirects to imsa.results.alkamelcloud.com, which needs TLS 1.3
+# (Python 3.10+ with OpenSSL 3). It lists each season's events as a plain GET form and
+# serves every session's classification as a CSV file (semicolon-separated).
+import csv as _imsa_csv
+import io as _imsa_io
+
+_IMSA_RESULTS = "https://imsa.results.alkamelcloud.com/"
+_IMSA_SERIES_DIR = "01_IMSA WeatherTech SportsCar Championship"
+_IMSA_RESULT_WEEKENDS = 3        # latest weekends whose session results are fetched
+_IMSA_TZ = [                     # event name keyword -> track time zone
+    ("Daytona", "America/New_York"), ("Sebring", "America/New_York"), ("Petersburg", "America/New_York"),
+    ("Miami", "America/New_York"), ("Road Atlanta", "America/New_York"), ("VIR", "America/New_York"),
+    ("Watkins Glen", "America/New_York"), ("Mid-Ohio", "America/New_York"), ("Detroit", "America/Detroit"),
+    ("Indianapolis", "America/Indiana/Indianapolis"), ("Road America", "America/Chicago"),
+    ("Americas", "America/Chicago"), ("Long Beach", "America/Los_Angeles"), ("Laguna Seca", "America/Los_Angeles"),
+    ("Canadian Tire", "America/Toronto"), ("Mosport", "America/Toronto"),
+]
+_IMSA_STATUS_RANK = {"official": 0, "provisional": 1, "unofficial": 2}
+_IMSA_CLASS_NAMES = {"GTDPRO": "GTD Pro"}   # how IMSA writes the class names on its own pages
+
+
+def _imsa_get(season, event=None):
+    q = "?season=" + urllib.parse.quote(season)
+    if event:
+        q += "&evvent=" + urllib.parse.quote(event)
+    return get(_IMSA_RESULTS + q), _IMSA_RESULTS + q
+
+
+def _imsa_links(page):
+    return [urllib.parse.unquote(html.unescape(l)) for l in re.findall(r'href="(Results/[^"]+)"', page)]
+
+
+def _imsa_secs(t):
+    """'1:11.626' or '10:00:50.625' -> seconds, or None."""
+    try:
+        parts = [float(x) for x in (t or "").strip().split(":")]
+    except ValueError:
+        return None
+    if not parts or len(parts) > 3:
+        return None
+    s = 0.0
+    for p in parts:
+        s = s * 60 + p
+    return s
+
+
+def _imsa_classes(text, race):
+    """Session CSV -> [{"class": "GTP", "rows": [{pos, name, team, number, timeOrGap}]}], in class order."""
+    rows = list(_imsa_csv.reader(_imsa_io.StringIO(text.lstrip("﻿")), delimiter=";"))
+    if len(rows) < 2:
+        return []
+    head = [h.strip().upper() for h in rows[0]]
+    col = lambda r, name: (r[head.index(name)].strip() if name in head and head.index(name) < len(r) else "")
+    groups, order = {}, []
+    for r in rows[1:]:
+        if not any(x.strip() for x in r):
+            continue
+        cls = _IMSA_CLASS_NAMES.get(col(r, "CLASS"), col(r, "CLASS")) or "Overall"
+        if cls not in groups:
+            groups[cls] = []
+            order.append(cls)
+        drivers = []
+        for i in range(1, 7):
+            n = (col(r, "DRIVER%d_FIRSTNAME" % i) + " " + col(r, "DRIVER%d_SECONDNAME" % i)).strip()
+            if n:
+                drivers.append(n)
+        groups[cls].append({"r": r, "drivers": " / ".join(drivers)})
+    out = []
+    for cls in order:
+        items, rows_out = groups[cls], []
+        lead = items[0]["r"]
+        for i, it in enumerate(items):
+            r = it["r"]
+            if race:
+                status = col(r, "STATUS")
+                if i == 0:
+                    tg = col(r, "TOTAL_TIME")
+                elif status and status.lower() != "classified":
+                    tg = status
+                else:
+                    try:
+                        down = int(col(lead, "LAPS")) - int(col(r, "LAPS"))
+                    except ValueError:
+                        down = 0
+                    if down > 0:
+                        tg = "+%d lap%s" % (down, "" if down == 1 else "s")
+                    else:
+                        a, b = _imsa_secs(col(lead, "TOTAL_TIME")), _imsa_secs(col(r, "TOTAL_TIME"))
+                        tg = "+%.3f" % (b - a) if a is not None and b is not None else col(r, "GAP_FIRST")
+            else:
+                t = col(r, "TIME")
+                a, b = _imsa_secs(col(lead, "TIME")), _imsa_secs(t)
+                tg = t if i == 0 else ("+%.3f" % (b - a) if a is not None and b is not None else (t or "No time"))
+            rows_out.append({"pos": i + 1, "name": it["drivers"] or None, "team": col(r, "TEAM") or None,
+                             "number": col(r, "NUMBER") or None, "timeOrGap": tg})
+        out.append({"class": cls, "rows": rows_out})
+    return out
+
+
+def _imsa_result_file(links, session_dir):
+    """Best results CSV for a session: final hour folder first, then Official > Provisional > Unofficial."""
+    best, best_key, hours = None, None, 0
+    for l in links:
+        parts = l.split("/")
+        if len(parts) < 6 or parts[3] != _IMSA_SERIES_DIR or parts[4] != session_dir:
+            continue
+        if not re.match(r"03_Results_.*\.csv$", parts[-1], re.I):
+            continue
+        m = re.match(r"(\d+)_Hour", parts[5]) if len(parts) > 6 else None
+        hour = int(m.group(1)) if m else 0
+        hours = max(hours, hour)
+        low = parts[-1].lower()
+        status = next((v for k, v in _IMSA_STATUS_RANK.items() if k in low), 3)
+        key = (-hour, status)
+        if best_key is None or key < best_key:
+            best, best_key = l, key
+    return best, hours
+
+
+def fetch_imsa_results(year=None):
+    """WeatherTech race weekends of one season, with session times, and class results for the latest weekends."""
+    year = int(year or _dt.date.today().year)
+    season = "%02d_%d" % (year % 100, year)
+    page, _ = _imsa_get(season)
+    sel = re.search(r'<select name="evvent"[^>]*>(.*?)</select>', page, re.S)
+    events = re.findall(r'<option [Vv]alue="([^"]+)"', sel.group(1)) if sel else []
+    if not events:
+        raise FetchError("results.imsa.com listed no events for %s" % year)
+    weekends = []
+    for ev in events:
+        p, url = _imsa_get(season, ev)
+        links = _imsa_links(p)
+        dirs = sorted(set(l.split("/")[4] for l in links
+                          if l.count("/") >= 5 and l.split("/")[3] == _IMSA_SERIES_DIR and re.match(r"\d{12}_", l.split("/")[4])))
+        if not any(re.search(r"_Race\b", d) for d in dirs):
+            continue   # test days and support-series events have no WeatherTech race
+        place = re.sub(r"^\d+_", "", ev).replace("St- ", "St. ").strip()
+        tz = next((z for k, z in _IMSA_TZ if k in place), None)
+        sessions = []
+        for d in dirs:
+            stamp, name = d.split("_", 1)
+            start = None
+            if tz and _F1ZoneInfo is not None:
+                local = _dt.datetime.strptime(stamp, "%Y%m%d%H%M").replace(tzinfo=_F1ZoneInfo(tz))
+                start = local.isoformat()
+            f, hours = _imsa_result_file(links, d)
+            sessions.append({"name": name, "championship": None, "start": start,
+                             "date": None if start else "%s-%s-%s" % (stamp[:4], stamp[4:6], stamp[6:8]),
+                             "durationMinutes": hours * 60 if hours else None,
+                             "results": [], "sourceUrl": url, "_file": f, "_race": name.lower().startswith("race")})
+        weekends.append({"name": place, "circuit": None,
+                         "country": "Canada" if tz == "America/Toronto" else "United States",
+                         "timeZone": tz, "raceLength": {"laps": None, "distanceKm": None, "duration": None},
+                         "season": str(year), "startDate": dirs[0][:4] + "-" + dirs[0][4:6] + "-" + dirs[0][6:8],
+                         "sessions": sessions})
+    if not weekends:
+        raise FetchError("results.imsa.com had no WeatherTech race weekends for %s" % year)
+    for w in weekends[-_IMSA_RESULT_WEEKENDS:]:
+        for s in w["sessions"]:
+            if not s["_file"]:
+                continue
+            try:
+                s["results"] = _imsa_classes(get(_IMSA_RESULTS + urllib.parse.quote(s["_file"])), s["_race"])
+            except FetchError as e:
+                print("  note: %s %s results could not be read (%s)" % (w["name"], s["name"], e))
+    for w in weekends:
+        for s in w["sessions"]:
+            s.pop("_file", None)
+            s.pop("_race", None)
+    return weekends
+
+
+def _imsa_news():
     text = get(_IMSA_FEED, accept="application/rss+xml,application/xml;q=0.9,*/*;q=0.8")
     try:
         root = _imsa_ET.fromstring(text.encode("utf-8"))
@@ -1912,21 +2087,34 @@ def fetch_imsa():
         except (TypeError, ValueError):
             continue
         low = title.lower()
-        news.append({
-            "date": date,
-            "type": "hiring" if any(k in low for k in _IMSA_HIRING) else "news",
-            "title": title,
-            "sourceUrl": link,
-        })
-    if not news:
-        raise FetchError("sportscar365.com feed had no WeatherTech items")
+        news.append({"date": date, "type": "hiring" if any(k in low for k in _IMSA_HIRING) else "news",
+                     "title": title, "sourceUrl": link})
     news.sort(key=lambda n: n["date"], reverse=True)
+    return news[:10]
+
+
+def fetch_imsa():
+    """Schedule and results from IMSA's official results service; headlines from sportscar365.com
+    (imsa.com itself blocks automated reading). Either half can fail without losing the other."""
+    weekends, news, errors = [], [], []
+    try:
+        weekends = fetch_imsa_results()
+    except FetchError as e:
+        errors.append("results: %s" % e)
+    try:
+        news = _imsa_news()
+    except FetchError as e:
+        errors.append("headlines: %s" % e)
+    for e in errors:
+        print("  note: IMSA %s" % e)
+    if not weekends and not news:
+        raise FetchError("; ".join(errors) or "no IMSA data")
     return {
-        "siteName": "sportscar365.com",
-        "season": None,      # sportscar365.com publishes no season schedule a script can read
-        "weekends": [],
+        "siteName": "results.imsa.com" if weekends else "sportscar365.com",
+        "season": weekends[0]["season"] if weekends else None,
+        "weekends": weekends,
         "lineups": [],
-        "news": news[:10],
+        "news": news,
         "unmapped": [],
     }
 

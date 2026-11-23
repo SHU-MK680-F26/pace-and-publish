@@ -17,13 +17,19 @@
     return (sched && sched.siteName) || (U.series(id) || {}).site;
   }
 
+  // "https://www.formula1.com/en/..." -> "formula1.com": each headline names the site it links to.
+  function hostOf(url) {
+    var m = /^https?:\/\/(?:www\.)?([^\/?#]+)/i.exec(url || "");
+    return m ? m[1].toLowerCase() : null;
+  }
+
   function items(ids) {
     var want = ids || U.seriesIds();
     var heads = (PP.headlines && PP.headlines.series) || {};
     var out = [];
     want.forEach(function (id) {
       (heads[id] || []).forEach(function (h, i) {
-        var site = siteOf(id);
+        var site = hostOf(h.sourceUrl) || siteOf(id);
         out.push({ id: "h-" + id + "-" + i, date: h.date, series: [id], type: h.type === "hiring" ? "hiring" : "headline",
           title: h.caption || "New article on " + site, captioned: !!h.caption, summary: h.caption ? h.summary || "" : "",
           source: { site: site, url: h.sourceUrl } });
