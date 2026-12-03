@@ -1,0 +1,23 @@
+<!--
+  Section tiles: big numbered link tiles, one per section or page.
+  ------------------------------------------------------------------
+  Taken off the Legacy page on 2026-12-03 (it linked "Historical races" and "Racetracks",
+  which the Learn menu now covers) and kept here for reuse. The styles stay in
+  css/components.css under "Section tiles", so the markup below works on any page.
+
+  How to use it:
+    1. Paste the <nav> below a page's <header class="page-head">, inside <div class="wrap">.
+    2. One <a> per tile: a number in <b>, a title in <strong>, a short line in <small>.
+       Link to a section on the same page (#id) or to another page.
+    3. Any number of tiles; they share the row equally and stack on screens under 1024 px.
+       Colors repeat yellow, orange, white (brand tokens), so no CSS is needed per tile.
+    4. Optional live counts: on a page that runs PP.guide.renderLegacy(), a
+       <span data-legacy-count="races"></span> is filled with the number of races.
+    Tiles lift on hover; their anti-stutter strip is already in the "Hover strips" rule.
+
+  The Legacy page's version, as it was:
+-->
+<nav class="section-tiles" aria-label="Legacy sections">
+  <a href="#races"><b>01</b><span><strong>Historical races</strong><small><span data-legacy-count="races"></span> races</small></span></a>
+  <a href="tracks.html"><b>02</b><span><strong>Racetracks</strong><small>Where it all happened</small></span></a>
+</nav>

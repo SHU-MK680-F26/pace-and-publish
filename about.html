@@ -84,11 +84,14 @@
   </div>
 </main>
 
+<div data-race-strip></div>
 <div id="site-footer"></div>
 <script src="data/series.js"></script>
 <script src="js/core.js"></script>
 <script src="js/layout.js"></script>
+<script src="js/features/race-strip.js"></script>
 <script>
+  PP.raceStrip.render();
   /* The "Covers" line follows the series registry, so adding a series updates it. */
   (function () {
     var names = PP.series.map(function (s) { return s.short; });

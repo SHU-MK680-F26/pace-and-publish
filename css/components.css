@@ -89,11 +89,21 @@ a.tag:hover { color: var(--tag-fg); filter: brightness(1.1); }
   transition: background-color var(--speed), color var(--speed), transform var(--speed) var(--ease), box-shadow var(--speed);
 }
 .filter button:hover, .chip:hover { transform: translateY(-1px); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text-subtle); }
+/* Hover strips: everything that lifts on hover gets an invisible strip under it, as tall as the lift,
+   filling the gap so a cursor at its bottom edge stays on it (no stutter). Keep each height in step with its lift.
+   (.card--text has its own, next to its hover bar.) */
+.filter button, .chip, .btn, .nav-cta, .az a, .section-tiles a, .race-index a, .lineup-grid li { position: relative; }
+.filter button:hover::after, .chip:hover::after, .btn:hover::after, .nav-cta:hover::after, .az a:hover::after,
+.race-index a:hover::after, .lineup-grid li:hover::after, .path a:hover::after, .section-tiles a:hover::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 2px;
+}
+.lineup-grid li:hover::after { height: 3px; }
+.path a:hover::after, .section-tiles a:hover::after { height: 6px; }
 .filter button[aria-pressed="true"], .chip:has(input:checked) { background: var(--color-accent); color: var(--color-on-accent); box-shadow: none; }
 .filter--orange button[aria-pressed="true"] { background: var(--color-accent-2); }
 /* Series buttons in the "series you follow" filter take their tag colors when selected (.tag--<id> sets the variables) */
 .filter button.filter-series[aria-pressed="true"] { background: var(--tag-bg); color: var(--tag-fg); box-shadow: inset 0 0 0 2px var(--tag-ring); }
-.chip input { width: 16px; height: 16px; margin: 0; accent-color: var(--raw-black); }
+.chip input { width: 16px; height: 16px; margin: 0; accent-color: var(--color-on-accent); }
 .chip:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 
 /* ---------- Form fields ---------- */
@@ -245,10 +255,10 @@ figure { margin: 0; }
 .path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .path a { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 400px; padding: var(--space-6); text-decoration: none; transition: transform var(--speed) var(--ease), box-shadow var(--speed); }
 .path a:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
-.path .p-yellow { background: var(--raw-yellow); color: var(--raw-black); }
-.path .p-orange { background: var(--raw-orange); color: var(--raw-black); }
-.path .p-navy { background: var(--raw-navy); color: var(--raw-white); }
-.path .p-white { background: var(--raw-white); color: var(--raw-black); }
+.path .p-yellow { background: var(--color-accent); color: var(--color-on-accent); }
+.path .p-orange { background: var(--color-accent-2); color: var(--color-on-accent); }
+.path .p-navy { background: var(--color-deep); color: var(--color-on-deep); }
+.path .p-white { background: var(--color-light); color: var(--color-on-light); }
 .path .step { position: absolute; top: var(--space-5); left: var(--space-6); font: 700 104px/1 var(--font-head); opacity: 0.9; }
 .path .p-kicker { font-weight: 600; margin: 0; }
 .path .rule { display: block; width: 104px; height: 5px; background: currentColor; margin: 12px 0 14px; transform-origin: left; transition: width var(--speed-slow) var(--ease); }
@@ -271,12 +281,12 @@ figure { margin: 0; }
 .insta-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: var(--space-8) var(--space-7) var(--space-8) 0; }
 .insta-tiles span { aspect-ratio: 4 / 5; display: flex; align-items: flex-end; padding: 12px; font: 700 1.35rem/1 var(--font-head); text-transform: uppercase; transition: transform var(--speed) var(--ease); }
 .insta:hover .insta-tiles span:nth-child(odd) { transform: translateY(-4px); }
-.insta-tiles span:nth-child(1) { background: var(--raw-orange); color: var(--raw-black); }
-.insta-tiles span:nth-child(2) { background: var(--raw-white); color: var(--raw-black); }
-.insta-tiles span:nth-child(3) { background: var(--raw-black); color: var(--raw-yellow); }
-.insta-tiles span:nth-child(4) { background: var(--raw-yellow); color: var(--raw-black); }
-.insta-tiles span:nth-child(5) { background: var(--raw-black); color: var(--raw-white); }
-.insta-tiles span:nth-child(6) { background: var(--raw-orange); color: var(--raw-black); }
+.insta-tiles span:nth-child(1) { background: var(--color-accent-2); color: var(--color-on-accent); }
+.insta-tiles span:nth-child(2) { background: var(--color-light); color: var(--color-on-light); }
+.insta-tiles span:nth-child(3) { background: var(--color-bg); color: var(--color-accent); }
+.insta-tiles span:nth-child(4) { background: var(--color-accent); color: var(--color-on-accent); }
+.insta-tiles span:nth-child(5) { background: var(--color-bg); color: var(--color-text); }
+.insta-tiles span:nth-child(6) { background: var(--color-accent-2); color: var(--color-on-accent); }
 
 /* ---------- Result tables (Miranda) ---------- */
 .table-wrap { overflow-x: auto; margin: var(--space-3) 0; }
@@ -459,16 +469,18 @@ tr.hl { background: var(--color-surface-2); box-shadow: inset 4px 0 0 var(--colo
 .map-style-toggle button[aria-pressed="true"] { background: var(--color-accent); color: var(--color-on-accent); }
 .map-style-toggle button:disabled { opacity: 0.35; cursor: not-allowed; color: var(--color-text); }
 
+/* Section tiles: big numbered link tiles (from the Legacy page). Not on any page right now;
+   markup and how to use it: docs/snippets/section-tiles.html. Any number of tiles, equal widths. */
+.section-tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 var(--space-8); }
+.section-tiles a { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 20px 24px; text-decoration: none; color: var(--color-on-accent); background: var(--color-accent); transition: transform var(--speed) var(--ease), box-shadow var(--speed); }
+.section-tiles a:nth-child(3n+2) { background: var(--color-accent-2); }
+.section-tiles a:nth-child(3n+3) { background: var(--color-light); color: var(--color-on-light); }
+.section-tiles a:hover { color: var(--color-on-accent); transform: translateY(-6px); box-shadow: var(--shadow-lift); }
+.section-tiles b { font: 700 64px/1 var(--font-head); }
+.section-tiles strong { display: block; font: 700 1.9rem/1 var(--font-head); text-transform: uppercase; }
+.section-tiles small { display: block; margin-top: 6px; font-weight: 700; font-size: var(--text-sm); }
+
 /* Legacy */
-.legacy-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 var(--space-8); }
-.legacy-nav a { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 20px 24px; text-decoration: none; color: var(--raw-black); transition: transform var(--speed) var(--ease), box-shadow var(--speed); }
-.legacy-nav a:nth-child(1) { background: var(--raw-yellow); }
-.legacy-nav a:nth-child(2) { background: var(--raw-orange); }
-.legacy-nav a:nth-child(3) { background: var(--raw-white); }
-.legacy-nav a:hover { color: var(--raw-black); transform: translateY(-6px); box-shadow: var(--shadow-lift); }
-.legacy-nav b { font: 700 64px/1 var(--font-head); }
-.legacy-nav strong { display: block; font: 700 1.9rem/1 var(--font-head); text-transform: uppercase; }
-.legacy-nav small { display: block; margin-top: 6px; font-weight: 700; font-size: var(--text-sm); }
 .legacy-section { padding-bottom: var(--space-8); }
 .race-index { list-style: none; margin: 0 0 56px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .race-index a { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; background: var(--color-bg); box-shadow: inset 0 0 0 1px var(--color-line); padding: 16px 20px; text-decoration: none; color: var(--color-text); transition: background-color var(--speed), transform var(--speed) var(--ease); }
@@ -476,6 +488,19 @@ tr.hl { background: var(--color-surface-2); box-shadow: inset 4px 0 0 var(--colo
 .race-index b { font: 700 54px/1 var(--font-head); color: var(--color-accent); }
 .race-index strong { display: block; font-weight: 800; line-height: 1.25; }
 .race-index small { display: block; color: var(--color-text-subtle); font-weight: 600; }
+
+/* Placeholder pages: "Coming soon" note and an "Until then" box (Ben) */
+.placeholder { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); margin-bottom: var(--space-9); }
+.placeholder > div { padding: var(--space-7); }
+.placeholder .ph-main { background: var(--color-surface); }
+.placeholder .ph-main p { font-size: 1.25rem; max-width: 46ch; margin: 18px 0 0; }
+.placeholder .ph-side { background: var(--color-deep); color: var(--color-on-deep); }
+.placeholder .ph-side h2 { font-size: 1.75rem; margin: 0 0 14px; }
+.placeholder .ph-side ul { margin: 0; padding-left: 20px; }
+.placeholder .ph-side li { margin-bottom: 8px; }
+.tag--soon { --tag-bg: var(--color-accent); --tag-fg: var(--color-on-accent); --tag-ring: transparent; font-size: var(--text-sm); padding: 8px 10px; }
+@media (max-width: 1023px) { .placeholder { grid-template-columns: 1fr; } }
+@media (max-width: 599px) { .placeholder > div { padding: var(--space-6) var(--space-5); } .placeholder .ph-main p { font-size: var(--text-base); } }
 
 /* About and placeholder */
 .about { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 56px; align-items: start; }
@@ -554,7 +579,8 @@ mark { background: var(--color-accent); color: var(--color-on-accent); padding: 
   .card--lead { grid-column: auto; }
   .card--lead .card-title { font-size: 1.75rem; }
   .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .path, .stats, .race-index, .legacy-nav, .team-list { grid-template-columns: 1fr; }
+  .path, .stats, .race-index, .team-list { grid-template-columns: 1fr; }
+  .section-tiles { grid-auto-flow: row; grid-auto-columns: auto; }
   .path a { min-height: 0; padding: 24px 24px 28px; }
   .path .step { position: static; font-size: 72px; margin-bottom: 18px; }
   .stats b { font-size: 52px; }
@@ -578,7 +604,7 @@ mark { background: var(--color-accent); color: var(--color-on-accent); padding: 
   .page-head h1, h1 { font-size: clamp(2.6rem, 13vw, 3.5rem); overflow-wrap: break-word; }
 }
 @media (hover: none) {
-  .path a:hover, .legacy-nav a:hover, .card--text:hover, .lineup-grid li:hover { transform: none; }
+  .path a:hover, .section-tiles a:hover, .card--text:hover, .lineup-grid li:hover { transform: none; }
 }
 @media print {
   .schedule li { break-inside: avoid; border-color: #999; }
@@ -590,3 +616,28 @@ mark { background: var(--color-accent); color: var(--color-on-accent); padding: 
 .cal-month::after { content: ""; flex: 1; height: 1px; background: var(--color-line); }
 .cal-month:first-child { margin-top: 0; }
 .cal-body .btn { margin-top: var(--space-2); }
+
+/* ---------- Race strip (Miranda): a car drives across above a checkered line, just above the footer ----------
+   Markup and use: js/features/race-strip.js. Decoration only. */
+.race-strip { position: relative; height: 44px; overflow: hidden; margin-top: var(--space-9); background: var(--color-bg); }
+.race-strip + .site-footer { margin-top: 0; }
+.race-strip::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: repeating-conic-gradient(var(--color-light) 0 25%, var(--color-on-light) 0 50%) 0 0 / 8px 8px; }
+.racer { position: absolute; bottom: 9px; left: 0; display: flex; color: var(--color-text); animation: race 7s linear infinite; will-change: transform; }
+.racer .car { display: block; }
+.racer .rs-body { fill: var(--car-color, var(--color-text)); stroke: var(--color-text); stroke-width: 1; stroke-linejoin: round; }
+.racer .rs-suit { fill: var(--color-deep); }
+.racer .rs-suit-line { stroke: var(--color-deep); }
+.racer .rs-trim { stroke: var(--color-accent); }
+.racer .rs-helmet { fill: var(--color-light); }
+.racer .rs-stripe { fill: var(--color-accent-2); }
+.racer .rs-chin { fill: var(--color-text-muted); }
+.racer .rs-glint { stroke: var(--color-text-muted); }
+.racer .rs-dark { fill: var(--color-on-light); }
+.racer .rs-dark-line { stroke: var(--color-on-light); }
+.racer .rs-hub { fill: var(--color-accent); }
+@keyframes race {
+  0% { transform: translateX(-180px); }
+  70%, 100% { transform: translateX(calc(100vw + 20px)); }
+}
+/* Reduced motion: the car parks at the right end (base.css already stops the animation). */
+@media (prefers-reduced-motion: reduce) { .racer { left: auto; right: var(--space-4); transform: none; } }

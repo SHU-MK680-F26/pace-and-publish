@@ -19,7 +19,7 @@ It merges the four team sites (Ben, Evelin, Miranda, Sanith) into one. The origi
 | Series ▾ | `series.html?id=<id>` | One template for every series: results, news, line-ups, schedule |
 | Calendar | `calendar.html` | Miranda's calendar tool with .ics export |
 | Weekend planner | `planner.html` | Sanith's planner with clash helper, on real data |
-| Learn ▾ | `terminology.html`, `tactics.html`, `tracks.html`, `legacy.html` | Ben's starter guide, with Evelin's circuit detail |
+| Learn ▾ | `terminology.html`, `tactics.html`, `tracks.html`, `car-types.html` (placeholder, "Soon"), `legacy.html` | Ben's starter guide, with Evelin's circuit detail |
 | About, Sources & credits | `about.html`, `sources.html` | |
 
 ## Folders

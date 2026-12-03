@@ -6,7 +6,7 @@
      1. Add an entry below (copy the TEMPLATE).
      2. Add its three tag colors to css/tokens.css (--series-<id>-bg/-fg/-ring)
         and a .tag--<id> line to css/components.css.
-     3. Optional: a history entry in data/series-history.js (Legacy page),
+     3. Optional: a history entry in data/series-history.js (History section of the series page),
         a poster photo in data/photos.js, and a fetcher in scripts/refresh.py.
    It then appears in the Series menu and gets its own page at
    series.html?id=<id> with no other changes.

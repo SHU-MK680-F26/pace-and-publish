@@ -236,11 +236,27 @@
   };
   U.sessionWhen = function (s, tz) { return s.start ? U.dateTime(s.start, tz) : U.dayMonth(U.dateOnlyMs(s.date), "UTC"); };
   U.sessionDay = function (s, tz) { return s.start ? U.dayMonth(Date.parse(s.start), tz) : U.dayMonth(U.dateOnlyMs(s.date), "UTC"); };
-  U.sessionEnd = function (s) {
-    if (!s.start) return Date.parse(s.date.slice(0, 10) + "T23:59:59Z");
-    return Date.parse(s.start) + (s.durationMinutes ? s.durationMinutes * 60000 : 0);
+  // How long a session runs, in minutes. Some series (NASCAR, IMSA, WEC) don't publish lengths, so
+  // when it's missing: a race uses its weekend's published race length (e.g. WEC's "6 Hours") if
+  // there is one, otherwise these estimates. Used for "is it over yet", clashes and calendar files;
+  // the Live badge still needs a published length.
+  U.EST_MINUTES = { race: 120, other: 60 };
+  function raceHours(s, w) {
+    return /race/i.test(s.name || "") && w && w.raceLength && /(\d+(?:\.\d+)?)\s*hour/i.exec(w.raceLength.duration || "");
+  }
+  U.sessionMinutes = function (s, w) {
+    if (s.durationMinutes) return s.durationMinutes;
+    var m = raceHours(s, w);
+    if (m) return Math.round(parseFloat(m[1]) * 60);
+    return /race/i.test(s.name || "") ? U.EST_MINUTES.race : U.EST_MINUTES.other;
   };
-  U.sessionEnded = function (s, t) { return t >= U.sessionEnd(s); };
+  // True when the length comes from the official site (the session's own, or its race length), not an estimate.
+  U.sessionLengthPublished = function (s, w) { return !!(s.durationMinutes || raceHours(s, w)); };
+  U.sessionEnd = function (s, w) {
+    if (!s.start) return Date.parse(s.date.slice(0, 10) + "T23:59:59Z");
+    return Date.parse(s.start) + U.sessionMinutes(s, w) * 60000;
+  };
+  U.sessionEnded = function (s, t, w) { return t >= U.sessionEnd(s, w); };
   U.sessionRunning = function (s, t) {
     if (!s.start || !s.durationMinutes) return false;
     var st = Date.parse(s.start);
@@ -251,7 +267,7 @@
   };
   U.weekendPast = function (w, t) {
     var ss = U.sessionsSorted(w);
-    if (ss.length) return ss.every(function (x) { return U.sessionEnded(x, t); });
+    if (ss.length) return ss.every(function (x) { return U.sessionEnded(x, t, w); });
     if (w.endDate) return t >= Date.parse(w.endDate.slice(0, 10) + "T23:59:59Z");
     return false;
   };

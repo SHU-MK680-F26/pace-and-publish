@@ -64,6 +64,10 @@ Files: `data/terms.js`, `data/tactics.js`, `data/races.js`. Same idea: copy the 
 
 The header, nav (desktop and phone), footer and current-page highlight come with it.
 
+- **A placeholder ("coming soon") page:** copy `car-types.html` instead. Add `soon: true` to its `NAV` line for the gray "Soon" badge in the menu, and set `note: "Coming soon"` so screen readers hear it too.
+- **Race car strip (Miranda):** to show it above a page's footer, add `<div data-race-strip></div>` just before `<div id="site-footer"></div>`, load `js/features/race-strip.js` after `js/layout.js` and call `PP.raceStrip.render()`.
+- **Ready-made blocks:** `docs/snippets/` holds markup that is styled but not on any page right now (for example `section-tiles.html`, the numbered link tiles that used to be on Legacy). Paste one in; its comment says how.
+
 ## A feature
 
 Put it in its own file in `js/features/`, expose one function on `PP` (e.g. `PP.myFeature.render()`), and call it from the pages that need it. Use the helpers in `js/core.js` (`U.el`, `U.tag`, `U.photo`, `U.scheduleFor`, `U.mySeries`, `U.onTick`, ...) and the classes in `css/components.css`.

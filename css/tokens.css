@@ -41,6 +41,8 @@
   --color-focus:         var(--raw-yellow);
   --color-live:          var(--raw-orange);
   --color-clash:         var(--raw-orange);
+  --color-light:         var(--raw-white);    /* light color-block fills: white tiles, checkered flag */
+  --color-on-light:      var(--raw-black);    /* text and checks on light fills */
 
   /* Overlays for photos and the header over the hero */
   --shade-photo:  linear-gradient(0deg, rgba(12, 12, 18, 0.96) 0%, rgba(12, 12, 18, 0.55) 40%, rgba(12, 12, 18, 0) 75%);

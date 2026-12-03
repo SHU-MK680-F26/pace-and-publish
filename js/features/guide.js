@@ -450,6 +450,7 @@
         relatedHtml(r, (t ? [["track", t.id]] : []).concat(seriesExtras(r.series)), "race") + sourcesHtml(r.sources) + "</div></div></article>";
     }).join("");
     var counts = { races: RACES.length };
+    // Fills counts such as <span data-legacy-count="races"></span> (used by docs/snippets/section-tiles.html).
     U.all("[data-legacy-count]").forEach(function (el) { el.textContent = counts[el.getAttribute("data-legacy-count")]; });
   }
 

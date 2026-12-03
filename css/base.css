@@ -65,10 +65,10 @@ a:hover { color: var(--color-link-hover); }
 .stripe::before, .stripe::after, .stripe span { content: ""; position: absolute; display: block; }
 .stripe::before {
   left: 0; top: 0; width: 144px; height: 24px;
-  background-color: var(--raw-white);
+  background-color: var(--color-light);
   background-image:
-    linear-gradient(45deg, var(--raw-black) 25%, transparent 25%, transparent 75%, var(--raw-black) 75%),
-    linear-gradient(45deg, var(--raw-black) 25%, transparent 25%, transparent 75%, var(--raw-black) 75%);
+    linear-gradient(45deg, var(--color-on-light) 25%, transparent 25%, transparent 75%, var(--color-on-light) 75%),
+    linear-gradient(45deg, var(--color-on-light) 25%, transparent 25%, transparent 75%, var(--color-on-light) 75%);
   background-size: 24px 24px; background-position: 0 0, 12px 12px;
   clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%);
 }
@@ -181,6 +181,8 @@ a:hover { color: var(--color-link-hover); }
 .nav-menu a:hover, .nav-menu a:focus-visible { background: var(--color-surface-2); color: var(--color-accent); padding-left: 16px; }
 .nav-menu a[aria-current="page"] { color: var(--color-accent); box-shadow: inset 3px 0 0 var(--color-accent-2); }
 .nav-menu .tag { flex-shrink: 0; }
+/* "Soon" badge on placeholder pages in the menus (Ben). */
+.nav-soon { flex-shrink: 0; font: 800 10px/1.4 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 5px; background: var(--color-line); color: var(--color-text-muted); }
 
 .nav-cta-item { margin-left: var(--space-3); }
 .nav-cta {
