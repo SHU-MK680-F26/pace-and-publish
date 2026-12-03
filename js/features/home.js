@@ -62,7 +62,7 @@
     var words = { terms: "terms", tactics: "tactics", tracks: "tracks", races: "races" };
     U.all("[data-count]").forEach(function (n) {
       var k = n.getAttribute("data-count");
-      n.textContent = k === "legacy" ? c.series + " series · " + c.races + " races" : c[k] + " " + words[k];
+      n.textContent = k === "legacy" ? c.races + " races" : c[k] + " " + words[k];
     });
     U.all("[data-num]").forEach(function (n) { n.textContent = c[n.getAttribute("data-num")]; });
   }

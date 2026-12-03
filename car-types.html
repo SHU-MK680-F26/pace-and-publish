@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Types | Pace &amp; Publish</title>
+<meta name="description" content="Coming soon: the classes of cars and motorcycles raced in each series, described side by side.">
+<meta name="theme-color" content="#0C0C12">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/images/logo/logo-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<!-- Placeholder page, from Ben's Car Types page (archive/brand-site-ben/website/index.html).
+     When it gets content: describe the cars, never advise or make performance claims (Ben's PRD). -->
+<body data-page="car-types">
+<div id="site-header"></div>
+
+<main id="main">
+  <div class="wrap">
+    <header class="page-head">
+      <div class="stripe" aria-hidden="true"><span></span></div>
+      <h1 tabindex="-1">Car Types</h1>
+    </header>
+
+    <div class="placeholder">
+      <div class="ph-main">
+        <span class="tag tag--soon">Coming soon</span>
+        <p>An overview of the classes of cars and motorcycles raced in each series, described side by side so you can see how they differ.</p>
+      </div>
+      <div class="ph-side">
+        <h2>Until then</h2>
+        <ul>
+          <li>Read about <a href="terminology.html#term-downforce">downforce</a> and <a href="terminology.html#term-slick-tire">slick tires</a>.</li>
+          <li>See how cars use <a href="tactics.html#tactic-drafting">drafting</a> on fast tracks.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div data-race-strip></div>
+<div id="site-footer"></div>
+<script src="data/series.js"></script>
+<script src="js/core.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/features/race-strip.js"></script>
+<script>PP.raceStrip.render();</script>
+</body>
+</html>

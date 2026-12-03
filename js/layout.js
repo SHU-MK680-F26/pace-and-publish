@@ -21,7 +21,8 @@
       { id: "terminology", label: "Terminology", href: "terminology.html", note: "Racing terms, A to Z" },
       { id: "tactics", label: "Tactics", href: "tactics.html", note: "How races are won" },
       { id: "tracks", label: "Racetracks", href: "tracks.html", note: "World map of circuits" },
-      { id: "legacy", label: "Legacy", href: "legacy.html", note: "Series history and famous races" }
+      { id: "car-types", label: "Car Types", href: "car-types.html", note: "Coming soon", soon: true },   // placeholder (Ben)
+      { id: "legacy", label: "Legacy Races", href: "legacy.html", note: "Famous races" }
     ] },
     { id: "about", label: "About", href: "about.html" }
   ];
@@ -84,7 +85,7 @@
         kids.forEach(function (k) {
           var a = U.el("a", { href: k.href, "aria-current": isCurrent(k) ? "page" : null }, [
             U.el("span", null, [k.label, k.note ? U.el("small", { className: "visually-hidden", text: ": " + k.note }) : null]),
-            k.tag ? U.tag(k.tag) : null
+            k.tag ? U.tag(k.tag) : k.soon ? U.el("span", { className: "nav-soon", "aria-hidden": "true", text: "Soon" }) : null
           ]);
           menu.appendChild(U.el("li", null, [a]));
         });

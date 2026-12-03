@@ -41,6 +41,8 @@
   --color-focus:         var(--raw-yellow);
   --color-live:          var(--raw-orange);
   --color-clash:         var(--raw-orange);
+  --color-light:         var(--raw-white);    /* light color-block fills: white tiles, checkered flag */
+  --color-on-light:      var(--raw-black);    /* text and checks on light fills */
 
   /* Overlays for photos and the header over the hero */
   --shade-photo:  linear-gradient(0deg, rgba(12, 12, 18, 0.96) 0%, rgba(12, 12, 18, 0.55) 40%, rgba(12, 12, 18, 0) 75%);
@@ -60,6 +62,13 @@
   --series-indycar-bg:   var(--raw-navy);   --series-indycar-fg:   var(--raw-white); --series-indycar-ring:   rgba(234, 230, 224, 0.15);
   --series-all-bg:       transparent;       --series-all-fg:       rgba(234, 230, 224, 0.80); --series-all-ring: rgba(234, 230, 224, 0.15);
   --series-other-bg:     var(--raw-black);  --series-other-fg:     var(--raw-white); --series-other-ring:     rgba(234, 230, 224, 0.62);
+  /* Accent bar on hovered news cards: the tag's fill, or its text color where the fill is black. */
+  --series-formula-1-bar: var(--raw-orange);
+  --series-motogp-bar:    var(--raw-yellow);
+  --series-wec-bar:       var(--raw-white);
+  --series-nascar-bar:    var(--raw-yellow);
+  --series-imsa-bar:      var(--raw-orange);
+  --series-indycar-bar:   var(--raw-navy);
 
   /* ---------- Type ---------- */
   --font-head: "Oswald", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -90,4 +99,8 @@
   --speed:      220ms;
   --speed-slow: 450ms;
   --ease:       cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* ---------- Icons (drawn shapes, colored with the text color via CSS mask) ---------- */
+  --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.75' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M3.5 12h16M13.5 5.5 20 12l-6.5 6.5'/%3E%3C/svg%3E");
+  --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E");
 }

@@ -65,10 +65,10 @@ a:hover { color: var(--color-link-hover); }
 .stripe::before, .stripe::after, .stripe span { content: ""; position: absolute; display: block; }
 .stripe::before {
   left: 0; top: 0; width: 144px; height: 24px;
-  background-color: var(--raw-white);
+  background-color: var(--color-light);
   background-image:
-    linear-gradient(45deg, var(--raw-black) 25%, transparent 25%, transparent 75%, var(--raw-black) 75%),
-    linear-gradient(45deg, var(--raw-black) 25%, transparent 25%, transparent 75%, var(--raw-black) 75%);
+    linear-gradient(45deg, var(--color-on-light) 25%, transparent 25%, transparent 75%, var(--color-on-light) 75%),
+    linear-gradient(45deg, var(--color-on-light) 25%, transparent 25%, transparent 75%, var(--color-on-light) 75%);
   background-size: 24px 24px; background-position: 0 0, 12px 12px;
   clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%);
 }
@@ -98,6 +98,7 @@ a:hover { color: var(--color-link-hover); }
 .page-head--photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; animation: head-drift 18s ease-in-out infinite alternate; }
 .page-head--photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--shade-hero); }
 .page-head--photo .wrap { width: 100%; padding-top: calc(var(--header-h) + var(--space-8)); padding-bottom: var(--space-6); }
+.page-head--photo .wrap > .credit { margin-top: var(--space-6); }
 @keyframes head-drift { from { transform: scale(1); } to { transform: scale(1.05); } }
 
 .kicker {
@@ -106,6 +107,8 @@ a:hover { color: var(--color-link-hover); }
   color: var(--color-text-muted); margin: 0 0 var(--space-3);
 }
 .kicker::before { content: ""; width: 28px; height: 3px; background: var(--color-accent-2); }
+.kicker--tag::before { content: none; }
+.kicker--tag { flex-wrap: wrap; }
 
 .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3) var(--space-6); margin-bottom: var(--space-6); }
 .section-head h2 { margin: 0; font-size: var(--text-3xl); }
@@ -178,6 +181,8 @@ a:hover { color: var(--color-link-hover); }
 .nav-menu a:hover, .nav-menu a:focus-visible { background: var(--color-surface-2); color: var(--color-accent); padding-left: 16px; }
 .nav-menu a[aria-current="page"] { color: var(--color-accent); box-shadow: inset 3px 0 0 var(--color-accent-2); }
 .nav-menu .tag { flex-shrink: 0; }
+/* "Soon" badge on placeholder pages in the menus (Ben). */
+.nav-soon { flex-shrink: 0; font: 800 10px/1.4 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 5px; background: var(--color-line); color: var(--color-text-muted); }
 
 .nav-cta-item { margin-left: var(--space-3); }
 .nav-cta {
@@ -248,8 +253,11 @@ a:hover { color: var(--color-link-hover); }
 @media (max-width: 599px) { .footer-inner { grid-template-columns: 1fr; } }
 
 /* ---------- Scroll reveal (Evelin): hidden state added by script only ---------- */
-.reveal-on .reveal { opacity: 0; transform: translateY(18px); transition: opacity 520ms var(--ease), transform 520ms var(--ease); }
-.reveal-on .reveal.is-in { opacity: 1; transform: none; }
+/* An animation on translate, not a transition on transform: each element keeps its own
+   transition and hover transform, so every card lifts the same way whether or not it was revealed. */
+.reveal-on .reveal { opacity: 0; translate: 0 18px; }
+.reveal-on .reveal.is-in { opacity: 1; translate: none; animation: reveal-in 520ms var(--ease); }
+@keyframes reveal-in { from { opacity: 0; translate: 0 18px; } }
 
 /* Arrival flash for #anchor targets (Ben) */
 .entry-flash { animation: flash 1.6s ease-out 1; }
@@ -259,7 +267,7 @@ a:hover { color: var(--color-link-hover); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal-on .reveal { opacity: 1; transform: none; }
+  .reveal-on .reveal { opacity: 1; translate: none; }
 }
 
 /* ---------- Print (Sanith's planner print view uses this) ---------- */

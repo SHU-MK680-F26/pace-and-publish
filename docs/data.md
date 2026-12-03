@@ -9,14 +9,14 @@ All data are plain `.js` files that add to one global, `window.PP`. (A page open
 | `data/news.js` | `PP.news` | hand | not shown (kept for reference; see decisions.md) |
 | `data/schedule-manual.js` | `PP.scheduleManual` | hand | Calendar, Planner, Home, series pages |
 | `data/sources.js` | `PP.sources` | hand | helpers for the guide files below |
-| `data/series-history.js` | `PP.seriesHistory` | hand | Legacy, series pages |
+| `data/series-history.js` | `PP.seriesHistory` | hand | Series pages ("History"), tags everywhere |
 | `data/terms.js` | `PP.topics`, `PP.terms` | hand | Terminology (+ auto-links everywhere in the guide) |
 | `data/tactics.js` | `PP.tactics` | hand | Tactics |
 | `data/tracks.js` | `PP.tracks` | hand | Racetracks |
 | `data/races.js` | `PP.races` | hand | Legacy |
 | `data/generated/schedule.js` | `PP.schedule` | `scripts/refresh.py` | Calendar, Planner, Home, series pages |
 | `data/generated/lineups.js` | `PP.lineups` | `scripts/refresh.py` (team colors kept from the last run) | series pages |
-| `data/generated/headlines.js` | `PP.headlines` | `scripts/refresh.py` (captions kept by `sourceUrl`) | News, Home, series pages |
+| `data/generated/headlines.js` | `PP.headlines` | `scripts/refresh.py` (captions kept by `sourceUrl`; headlines kept for 30 days, 10 newest per series) | News, Home, series pages |
 
 Each hand-written file starts with a commented TEMPLATE showing every field.
 

@@ -128,7 +128,12 @@
       });
       list.sort(function (a, b) { return (a.k === null) - (b.k === null) || a.k - b.k; });
       lastList = list;
-      U.$("cal-count").textContent = list.length + " race weekends";
+      U.$("cal-count").textContent = list.length + (list.length === 1 ? " race weekend" : " race weekends");
+      if (!list.length && ids.length > empty.length) {
+        host.appendChild(el("p", { className: "empty", text: upcoming.checked
+          ? "No upcoming race weekends in the data for these series. Their next calendars appear here once the official sites publish them. Untick “Upcoming weekends only” to see past weekends."
+          : "No race weekends in the data for these series." }));
+      }
       var month = null, group = null;
       list.forEach(function (x) {
         var m = x.k ? new Date(x.k).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }) : "Date to be confirmed";
@@ -152,7 +157,7 @@
           var st = Date.parse(s.start), s2 = U.series(x.sid);
           lines.push("BEGIN:VEVENT", "UID:" + x.sid + "-" + icsTime(st) + "-" + (s.name || "").replace(/[^A-Za-z0-9]/g, "") + "@pace-and-publish",
             "DTSTAMP:" + stamp, "DTSTART:" + icsTime(st));
-          lines.push("DTEND:" + icsTime(st + (s.durationMinutes || 60) * 60000));
+          lines.push("DTEND:" + icsTime(st + U.sessionMinutes(s, x.w) * 60000));   // estimated when not published
           lines.push(fold("SUMMARY:" + icsText(s2.short + ": " + (x.w.name || "") + " – " + s.name)));
           var where = [x.w.circuit, x.w.country].filter(Boolean).join(", ");
           if (where) lines.push(fold("LOCATION:" + icsText(where)));
@@ -181,7 +186,6 @@
   }
 
   /* ---------- Weekend planner (Sanith): one week, every session in your time zone, clashes marked ---------- */
-  var EST = { race: 120, other: 60 };
   function renderPlanner() {
     var tzSel = U.$("tz"), wkSel = U.$("week"), out = U.$("schedule-out");
     var own = U.ownZone(), saved = U.load("pp-planner", {});
@@ -192,6 +196,7 @@
     zones.forEach(function (z) { tzSel.appendChild(el("option", { value: z, text: z.replace(/_/g, " ") + (z === own ? " (your time zone)" : "") })); });
     tzSel.value = saved.tz && zones.indexOf(saved.tz) !== -1 ? saved.tz : own;
     U.$("planner-series").appendChild(U.seriesPicker(function () { buildWeeks(); render(); }));
+    var chosenWeek = null;   // a week the visitor picked; kept while it still has sessions
 
     // Every session (timed or date-only) for the chosen series, with its start and an end.
     function sessions() {
@@ -200,29 +205,39 @@
         U.scheduleFor(sid).weekends.forEach(function (w) {
           (w.sessions || []).forEach(function (s) {
             var key = U.sessionKey(s); if (isNaN(key)) return;
-            var estimated = !s.durationMinutes;
-            var mins = s.durationMinutes || (/race/i.test(s.name) ? EST.race : EST.other);
+            var estimated = !U.sessionLengthPublished(s, w);
+            var mins = U.sessionMinutes(s, w);
             out2.push({ sid: sid, w: w, s: s, start: key, end: s.start ? key + mins * 60000 : key, timed: !!s.start, estimated: s.start && estimated });
           });
         });
       });
       return out2.sort(function (a, b) { return a.start - b.start || a.end - b.end; });
     }
-    // Monday 00:00 (UTC) of the week holding ms.
-    function weekStart(ms) { var d = new Date(ms); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.getTime(); }
+    // Weeks run Monday to Sunday in the chosen time zone. A week is keyed by its Monday's calendar date,
+    // stored as that date at 00:00 UTC (a label, not an instant), so labels never shift with the zone.
+    var dayFmt = {};
+    function localDay(ms, tz) {
+      var f = dayFmt[tz] || (dayFmt[tz] = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }));
+      var p = {}; f.formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; });
+      return Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day));
+    }
+    function weekOfDay(day) { return day - ((new Date(day).getUTCDay() + 6) % 7) * 86400000; }
+    // Date-only sessions already sit on their calendar date; timed ones use their date in the chosen zone.
+    function weekOf(x, tz) { return weekOfDay(x.timed ? localDay(x.start, tz) : x.start); }
+    function thisWeek(tz) { return weekOfDay(localDay(U.now(), tz)); }
     function label(ms) {
       var a = new Date(ms), b = new Date(ms + 6 * 86400000), f = { day: "numeric", month: "short", timeZone: "UTC" };
       return a.toLocaleDateString("en-GB", f) + " – " + b.toLocaleDateString("en-GB", f) + " " + b.getUTCFullYear();
     }
     function buildWeeks() {
-      var weeks = {}, t = U.now(), thisWeek = weekStart(t);
-      sessions().forEach(function (x) { var k = weekStart(x.start); if (k >= thisWeek - 7 * 86400000) weeks[k] = (weeks[k] || 0) + 1; });
+      var tz = tzSel.value, weeks = {}, now = thisWeek(tz);
+      sessions().forEach(function (x) { var k = weekOf(x, tz); if (k >= now - 7 * 86400000) weeks[k] = (weeks[k] || 0) + 1; });
       var keys = Object.keys(weeks).map(Number).sort(function (a, b) { return a - b; });
-      var prev = wkSel.value;
       wkSel.textContent = "";
-      keys.forEach(function (k) { wkSel.appendChild(el("option", { value: k, text: (k === thisWeek ? "This week · " : "") + label(k) + " · " + weeks[k] + " sessions" })); });
-      if (prev && keys.indexOf(Number(prev)) !== -1) wkSel.value = prev;
-      else { var next = keys.filter(function (k) { return k >= thisWeek; })[0]; if (next !== undefined) wkSel.value = next; }
+      keys.forEach(function (k) { wkSel.appendChild(el("option", { value: k, text: (k === now ? "This week · " : "") + label(k) + " · " + weeks[k] + (weeks[k] === 1 ? " session" : " sessions") })); });
+      // Keep the week the visitor picked if it still has sessions; otherwise this week, or the next one with sessions.
+      if (chosenWeek !== null && keys.indexOf(chosenWeek) !== -1) wkSel.value = chosenWeek;
+      else { var next = keys.filter(function (k) { return k >= now; })[0]; if (next !== undefined) wkSel.value = next; }
     }
     function clashes(list) {
       var pairs = [], timed = list.filter(function (x) { return x.timed; });
@@ -238,24 +253,28 @@
       U.save("pp-planner", { tz: tz });
       U.$("tz-line").textContent = "Times in " + tz.replace(/_/g, " ");
       out.textContent = "";
-      if (!wkSel.value) { out.appendChild(el("p", { className: "empty", text: "No sessions in the data for these series from this week on." })); U.$("schedule-title").textContent = "Your weekend"; return; }
-      var ws = Number(wkSel.value), we = ws + 7 * 86400000;
+      if (!wkSel.value) { out.appendChild(el("p", { className: "empty", text: "No sessions in the data for these series from this week on." })); U.$("schedule-title").textContent = "Your week"; nextEl.hidden = true; return; }
+      var ws = Number(wkSel.value);
       U.$("schedule-title").textContent = "Your week: " + label(ws);
-      var list = sessions().filter(function (x) { return x.start >= ws && x.start < we; });
+      var list = sessions().filter(function (x) { return weekOf(x, tz) === ws; });
       var pairs = clashes(list);
-      list.forEach(function (x) { x.clash = false; });
-      pairs.forEach(function (p) { p[0].clash = p[1].clash = true; });
+      list.forEach(function (x) { x.clash = false; x.sureClash = false; });
+      // A pair is a sure clash only if both lengths are published; otherwise both sides say "Possible clash".
+      pairs.forEach(function (p) {
+        p[0].clash = p[1].clash = true;
+        if (!p[0].estimated && !p[1].estimated) p[0].sureClash = p[1].sureClash = true;
+      });
       var t = U.now();
       var ol = el("ol", { className: "schedule", id: "schedule" });
       list.forEach(function (x) {
-        var past = U.sessionEnded(x.s, t);
+        var past = U.sessionEnded(x.s, t, x.w);
         ol.appendChild(el("li", { className: (x.clash ? "is-clash " : "") + (past ? "is-past" : "") }, [
           el("span", { className: "s-day", text: x.timed ? fmt(x.start, tz, { weekday: "short", day: "numeric", month: "short" }) : U.dayMonth(x.start + 12 * 3600000, "UTC") }),
           el("span", { className: "s-time" }, x.timed ? [fmt(x.start, tz, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
             el("small", { text: (x.estimated ? "length not published" : "to " + fmt(x.end, tz, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })) + " · " + U.tzLabel(x.start, tz) })] : ["TBA", el("small", { text: "time not yet published" })]),
           el("span", { className: "s-what" }, [
             el("span", { className: "s-line" }, [U.tag(x.sid), el("span", { className: "s-session", text: x.s.name }),
-              x.clash ? el("span", { className: "badge badge--clash", text: x.estimated ? "Possible clash" : "Clash" }) : null,
+              x.clash ? el("span", { className: "badge badge--clash", text: x.sureClash ? "Clash" : "Possible clash" }) : null,
               x.timed ? U.liveBadge(x.s) : null]),
             el("span", { className: "s-event", text: [x.w.name, x.w.circuit].filter(Boolean).join(" · ") + " · Source: " + U.scheduleFor(x.sid).siteName })
           ])
@@ -280,8 +299,10 @@
     }
     var nextEl = U.$("next-up");
     function tick() {
-      var tz = tzSel.value, ws = Number(wkSel.value), now = U.liveNow();
-      var n = sessions().filter(function (x) { return x.timed && x.start > now && x.start >= ws && x.start < ws + 7 * 86400000; })[0];
+      var tz = tzSel.value, now = U.liveNow();
+      if (!wkSel.value) { nextEl.hidden = true; return; }
+      var ws = Number(wkSel.value);
+      var n = sessions().filter(function (x) { return x.timed && x.start > now && weekOf(x, tz) === ws; })[0];
       nextEl.hidden = !n;
       if (!n) return;
       nextEl.textContent = "";
@@ -290,8 +311,8 @@
       nextEl.appendChild(el("span", { className: "countdown-clock", text: "in " + U.countdownText(n.start - now) }));
     }
     setInterval(tick, 1000);
-    tzSel.addEventListener("change", render);
-    wkSel.addEventListener("change", render);
+    tzSel.addEventListener("change", function () { buildWeeks(); render(); });   // week edges move with the zone
+    wkSel.addEventListener("change", function () { chosenWeek = Number(wkSel.value); render(); });
     U.$("print-btn").addEventListener("click", function () { window.print(); });
     buildWeeks(); render();
   }

@@ -17,7 +17,7 @@ The News page, Home's "Latest news" and each series page show only official head
 - **`caption`:** our short headline, 6 to 14 words. Shown on every news card.
 - **`summary`:** one or two sentences, at most 45 words, adding the key details. Shown under the headline on Home's six featured cards.
 
-- **Get new headlines:** `python3 scripts/refresh.py` (or name series ids to refresh only those).
+- **Get new headlines:** `python3 scripts/refresh.py` (or name series ids to refresh only those). Each run adds what the official sites list now and keeps earlier headlines, with their captions, until they are more than 30 days old, keeping at most the 10 newest per series (`_NEWS_MAX_AGE_DAYS` and `_NEWS_KEEP` in `refresh.py`).
 - **Write captions after each refresh:** in Claude Code, in this project, run **`/caption-headlines`**. Claude reads each new official article and writes the missing headline and summary in the brand voice. This is the same way Miranda's site worked, with no API key and no extra cost (it uses your Claude plan). The refresh ends by saying how many headlines are waiting. Review the captions it shows you before committing.
   - Under the hood: `python3 scripts/captions.py todo` lists items missing a headline or summary, with their article text and the rules; `python3 scripts/captions.py apply` saves them (JSON `{"<sourceUrl>": {"caption": "...", "summary": "..."}}` on stdin), filling only missing fields. Saved captions carry `captionBy: "Claude Code"` and `captionedAt`.
   - Until a headline is captioned, its card shows "New article on <site>". Never show the source's own headline (Miranda's PRD rule).
@@ -35,9 +35,9 @@ These weekends show up in the Calendar, Planner, Home and series pages next to t
 ## A series
 
 1. `data/series.js`: copy the template. `id` (lowercase-hyphen, never changes), `short` (tag text), `name`, `desc`, `site`/`siteUrl`, optional `photo` and `fetcher`.
-2. `css/tokens.css`: add `--series-<id>-bg`, `-fg` and `-ring` using palette colors only.
-3. `css/components.css`: add a `.tag--<id>` line next to the others (copy one and change the id).
-4. Optional: a history entry in `data/series-history.js` (Legacy page), and a fetcher in `scripts/refresh.py` (its name goes in `fetcher`).
+2. `css/tokens.css`: add `--series-<id>-bg`, `-fg`, `-ring` and `-bar` (news card hover bar) using palette colors only.
+3. `css/components.css`: add a `.tag--<id>` line and a `.card--text[data-series~="<id>"]` bar line next to the others (copy one and change the id).
+4. Optional: a history entry in `data/series-history.js` (shown under "History" on the series page), and a fetcher in `scripts/refresh.py` (its name goes in `fetcher`).
 
 The series then appears in the Series menu, the footer, every filter and on Home, and gets its own page at `series.html?id=<id>`. F1 Academy and Formula E fetchers already exist: add `fetcher: "f1_academy"` or `fetcher: "formula_e"` entries to bring them back.
 
@@ -63,6 +63,10 @@ Files: `data/terms.js`, `data/tactics.js`, `data/races.js`. Same idea: copy the 
 2. Add one line to `NAV` in `js/layout.js`, either at the top level or inside a group's `children`, e.g. `{ id: "car-types", label: "Car types", href: "car-types.html" }` under Learn.
 
 The header, nav (desktop and phone), footer and current-page highlight come with it.
+
+- **A placeholder ("coming soon") page:** copy `car-types.html` instead. Add `soon: true` to its `NAV` line for the gray "Soon" badge in the menu, and set `note: "Coming soon"` so screen readers hear it too.
+- **Race car strip (Miranda):** to show it above a page's footer, add `<div data-race-strip></div>` just before `<div id="site-footer"></div>`, load `js/features/race-strip.js` after `js/layout.js` and call `PP.raceStrip.render()`.
+- **Ready-made blocks:** `docs/snippets/` holds markup that is styled but not on any page right now (for example `section-tiles.html`, the numbered link tiles that used to be on Legacy). Paste one in; its comment says how.
 
 ## A feature
 
