@@ -1,4 +1,4 @@
-/* Pace & Publish data: series history for the Legacy page (joined to data/series.js by key)
+/* Pace & Publish data: series history, shown under "History" on each series page (joined to data/series.js by key)
    Moved from Ben's starter guide (archive/brand-site-ben/website/script.js) with its text unchanged.
    How to add an entry: docs/adding-content.md. Source helpers (wiki(), official(), ...) live in data/sources.js. */
 (function (S) {
@@ -9,17 +9,16 @@
   /* =====================================================================
      CONTENT: SERIES
      Keys used by every other list. Add a series here before using its key.
-     A series with a "body" also gets a full entry in the Legacy page's
-     Series section (anchor #series-<key>), like a track or race entry.
+     A series with a "body" also gets a full history entry under "The story
+     so far" on its series page (series.html?id=<key>#history).
      TEMPLATE:
      {
-       key: "formula-1",                            // short key used by every list; anchor #series-formula-1
+       key: "formula-1",                            // short key used by every list; must match data/series.js
        label: "F1",                          // text on tags
        name: "Formula One",
-       summary: "One sentence shown under the heading.",       // optional
        desc: "Short description for the Home page card.",
        facts: [{ label: "First season", value: "1950" }],      // optional, evergreen only
-       body: ["Paragraph.", "Paragraph."],                     // optional: adds a Legacy entry
+       body: ["Paragraph.", "Paragraph."],                     // optional: adds the full entry on the series page
        related: { terms: [], tracks: [], races: [] },          // optional
        sources: [wiki("Formula_One")]
      },
@@ -27,7 +26,6 @@
   PP.seriesHistory = [
     { key: "formula-1", label: "F1", name: "Formula One",
       desc: "The top class of single-seater racing worldwide, run as a world championship since 1950. Its races are called Grands Prix.",
-      summary: "The world's top single-seater championship, decided across Grands Prix since 1950.",
       facts: [
         { label: "First season", value: "1950" },
         { label: "Sanctioned by", value: "FIA" },
@@ -42,7 +40,6 @@
       sources: [wiki("Formula_One"), f1Circuit("great-britain", "British Grand Prix circuit page")] },
     { key: "motogp", label: "MotoGP", name: "MotoGP",
       desc: "The premier class of Grand Prix motorcycle racing, the oldest motorsport world championship. It has carried the MotoGP name since 2002.",
-      summary: "The premier class of Grand Prix motorcycle racing, the oldest motorsport world championship.",
       facts: [
         { label: "World championship since", value: "1949" },
         { label: "Sanctioned by", value: "FIM" },
@@ -57,7 +54,6 @@
       sources: [wiki("Grand_Prix_motorcycle_racing"), MOTOGP_GLOSSARY] },
     { key: "wec", label: "WEC", name: "World Endurance Championship",
       desc: "A world championship for endurance racing, where several classes of cars share the track at once over long races.",
-      summary: "A world championship for endurance racing, first run in 2012 with the 24 Hours of Le Mans on its calendar.",
       facts: [
         { label: "First season", value: "2012" },
         { label: "Organized by", value: "ACO" },
@@ -72,7 +68,6 @@
       sources: [wiki("FIA_World_Endurance_Championship"), wiki("Endurance_racing_(motorsport)"), WEC_ABOUT] },
     { key: "indycar", label: "IndyCar", name: "IndyCar Series",
       desc: "The top level of American single-seater racing. Its biggest event is the Indianapolis 500, first held in 1911.",
-      summary: "The top level of single-seater racing in the United States, home of the Indianapolis 500.",
       facts: [
         { label: "Top-level racing since", value: "1920" },
         { label: "Current series since", value: "1996" },
@@ -87,7 +82,6 @@
       sources: [wiki("IndyCar_Series"), wiki("Grand_Prix_of_Long_Beach"), wiki("Road_America"), wiki("Iowa_Speedway"), INDYCAR_BASICS] },
     { key: "nascar", label: "NASCAR", name: "NASCAR",
       desc: "The American racing organization founded by Bill France Sr. in 1948 and based in Daytona Beach, Florida. Its top division is the Cup Series.",
-      summary: "America's stock car racing organization, founded in Daytona Beach in 1948.",
       facts: [
         { label: "Founded", value: "21 Feb 1948" },
         { label: "Founder", value: "Bill France Sr." },
@@ -100,6 +94,20 @@
       ],
       related: { terms: ["stock-car", "oval", "tri-oval", "drafting"], tracks: ["daytona", "talladega", "bristol", "watkins-glen"] },
       sources: [wiki("NASCAR"), wiki("Stock_car_racing"), wiki("Daytona_International_Speedway")] },
+    { key: "imsa", label: "IMSA", name: "IMSA",
+      desc: "The International Motor Sports Association, founded in 1969 and based in Daytona Beach, Florida. It runs the WeatherTech SportsCar Championship in the United States and Canada.",
+      facts: [
+        { label: "Founded", value: "1969" },
+        { label: "Founders", value: "John and Peggy Bishop" },
+        { label: "Current series since", value: "2014" },
+        { label: "Premier race", value: "Rolex 24 at Daytona" }
+      ],
+      body: [
+        "IMSA, the International Motor Sports Association, sanctions sports car racing in North America from its base in Daytona Beach, Florida. John Bishop, a former executive director of the SCCA, founded it with his wife Peggy in 1969, backed by NASCAR founder Bill France Sr. Its first event, that October, was a Formula Vee and Formula Ford race at Pocono Raceway. The IMSA GT Championship followed in 1971 and ran until 1998, bringing international endurance racing to North America.",
+        "Today's championship was formed in 2014, when the American Le Mans Series and the Grand-Am Rolex Sports Car Series merged under IMSA, which is now owned by NASCAR. WeatherTech has been its title sponsor since 2016. Four classes race at once: the GTP and LMP2 prototypes and the GTD Pro and GTD grand tourers. GTP replaced the DPi class in 2023 with cars built to LMDh and Le Mans Hypercar rules. Each season opens with the Rolex 24 at Daytona in late January and ends with Petit Le Mans in October."
+      ],
+      related: { terms: ["endurance-racing", "stint", "road-course"], tracks: ["daytona", "sebring", "watkins-glen", "long-beach", "road-america", "laguna-seca"] },
+      sources: [wiki("International_Motor_Sports_Association"), wiki("IMSA_SportsCar_Championship"), official("IMSA: Official results (2026 WeatherTech SportsCar Championship events)", "https://results.imsa.com/")] },
     { key: "other", label: "Other", name: "Other series",
       desc: "Sports car, endurance, and national championships that have also raced at these tracks over the years.",
       sources: [] }

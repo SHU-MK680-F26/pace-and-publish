@@ -15,8 +15,9 @@
   var TYPE_TERMS = { permanent: "road-course", street: "street-circuit", oval: "oval" };
   var LIST_LABELS = { terms: "term", tactics: "tactic", tracks: "track", races: "race" };
   // Where each kind of entry lives, so links work from any page.
-  var PAGE = { term: "terminology.html", tactic: "tactics.html", track: "tracks.html", race: "legacy.html", series: "legacy.html" };
-  function href(kind, id) { return PAGE[kind] + "#" + kind + "-" + id; }
+  // A series' history lives in the "History" section of its series page (2026-12-03).
+  var PAGE = { term: "terminology.html", tactic: "tactics.html", track: "tracks.html", race: "legacy.html" };
+  function href(kind, id) { return kind === "series" ? "series.html?id=" + id + "#history" : PAGE[kind] + "#" + kind + "-" + id; }
 
   function indexById(list, key) {
     var m = Object.create(null);
@@ -420,21 +421,21 @@
     $("map-top").scrollIntoView({ block: "start" });
   }
 
-  /* ---------- Legacy: series history and famous races ---------- */
+  /* ---------- Series history entry (shown on the series page, under "History") ---------- */
+  function seriesHistoryHtml(key) {
+    var s = BY.series[key];
+    if (!s) return "";
+    var racesIn = RACES.filter(function (r) { return r.series.indexOf(s.key) !== -1; })
+      .sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (r) { return ["race", r.id]; });
+    // The page header already shows the tag, name and one-line intro, so the box starts with the facts.
+    return '<article class="entry entry--history" id="series-' + s.key + '" tabindex="-1">' +
+      factsHtml(s.facts || []) +
+      '<div class="entry-body no-media"><div><div class="prose">' + paragraphs(s.body) + "</div>" +
+      relatedHtml(s, racesIn, "series") + sourcesHtml(s.sources) + "</div></div></article>";
+  }
+
+  /* ---------- Legacy: famous races ---------- */
   function renderLegacy() {
-    $("series-list").innerHTML = LEGACY_SERIES.map(function (s, i) {
-      var racesIn = RACES.filter(function (r) { return r.series.indexOf(s.key) !== -1; })
-        .sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (r) { return ["race", r.id]; });
-      var live = U.series(s.key);
-      return '<article class="entry" id="series-' + s.key + '" tabindex="-1">' +
-        '<div class="entry-top"><div>' + tagsHtml([s.key]) + '<h3 class="entry-title">' + esc(s.name) + "</h3>" +
-        (s.summary ? '<p class="entry-sub">' + esc(s.summary) + "</p>" : "") + "</div>" + entryNum(i) + "</div>" +
-        factsHtml(s.facts || []) +
-        '<div class="entry-body no-media"><div><div class="prose">' + paragraphs(s.body) + "</div>" +
-        relatedHtml(s, racesIn, "series") + sourcesHtml(s.sources) +
-        (live ? '<p><a class="text-link" href="series.html?id=' + s.key + '">' + esc(live.short) + " schedule, results and news</a></p>" : "") +
-        "</div></div></article>";
-    }).join("");
     var sorted = RACES.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     $("race-index").innerHTML = sorted.map(function (r, i) {
       return '<li><a href="#race-' + r.id + '"><b>' + U.pad(i + 1) + "</b><span><strong>" + esc(r.name) + "</strong><small>" + esc(r.dateLabel) + "</small></span></a></li>";
@@ -448,7 +449,7 @@
         factsHtml(facts) + '<div class="entry-body no-media"><div><div class="prose">' + paragraphs(r.body) + "</div>" +
         relatedHtml(r, (t ? [["track", t.id]] : []).concat(seriesExtras(r.series)), "race") + sourcesHtml(r.sources) + "</div></div></article>";
     }).join("");
-    var counts = { series: LEGACY_SERIES.length, races: RACES.length };
+    var counts = { races: RACES.length };
     U.all("[data-legacy-count]").forEach(function (el) { el.textContent = counts[el.getAttribute("data-legacy-count")]; });
   }
 
@@ -531,6 +532,7 @@
     renderTracks: function () { start(renderTracks); },
     renderLegacy: function () { start(renderLegacy); },
     renderSources: function () { start(renderSources); },
+    seriesHistoryHtml: seriesHistoryHtml,
     counts: function () { return { terms: TERMS.length, tactics: TACTICS.length, tracks: TRACKS.length, races: RACES.length, series: LEGACY_SERIES.length }; },
     href: href
   };

@@ -28,6 +28,10 @@
 .btn .arrow, .text-link::after { transition: transform var(--speed) var(--ease); }
 .btn:hover .arrow { transform: translateX(4px); }
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.series-jump { margin-top: var(--space-5); }
+/* A button whose target is empty: grayed out, not clickable. */
+.btn.is-disabled, .btn.is-disabled:hover { background: var(--color-surface-2); color: var(--color-text-subtle); box-shadow: none; transform: none; cursor: not-allowed; }
+.btn.is-disabled .arrow { transform: none; opacity: 0.5; }
 
 .text-link {
   display: inline-flex; align-items: center; gap: 8px; color: var(--color-text); text-decoration: none;
@@ -456,7 +460,7 @@ tr.hl { background: var(--color-surface-2); box-shadow: inset 4px 0 0 var(--colo
 .map-style-toggle button:disabled { opacity: 0.35; cursor: not-allowed; color: var(--color-text); }
 
 /* Legacy */
-.legacy-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 var(--space-8); }
+.legacy-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 var(--space-8); }
 .legacy-nav a { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 20px 24px; text-decoration: none; color: var(--raw-black); transition: transform var(--speed) var(--ease), box-shadow var(--speed); }
 .legacy-nav a:nth-child(1) { background: var(--raw-yellow); }
 .legacy-nav a:nth-child(2) { background: var(--raw-orange); }

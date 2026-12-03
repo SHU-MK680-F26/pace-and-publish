@@ -124,12 +124,27 @@
     var photo = U.photo(s.photo);
     if (!photo) { var ov = document.querySelector(".site-header--overlay"); if (ov) ov.classList.remove("site-header--overlay"); }
     var head = el("header", { className: photo ? "page-head page-head--photo" : "page-head wrap" });
+    /* Jump buttons to the page's sections (Home's button style); grayed out below if a section is empty. */
+    var jumps = {}, jumpRow = el("nav", { className: "btn-row series-jump", "aria-label": "On this page" },
+      [["news", "News"], ["upcoming", "Coming up"], ["history", "History"]].map(function (j) {
+        jumps[j[0]] = el("a", { className: "btn", href: "#" + j[0] }, [el("span", { text: j[1] }), el("span", { className: "arrow", "aria-hidden": "true", text: "→" })]);
+        return jumps[j[0]];
+      }));
+    function emptyJump(key) {
+      var a = jumps[key];
+      a.removeAttribute("href");
+      a.setAttribute("aria-disabled", "true");
+      a.classList.add("is-disabled");
+      a.title = "Nothing here yet";
+    }
     if (photo) head.appendChild(U.img(s.photo, { lazy: false, alt: "" }));
     head.appendChild(el("div", { className: photo ? "wrap" : "" }, [
       photo ? null : el("div", { className: "stripe", "aria-hidden": "true", html: "<span></span>" }),
-      el("p", { className: "kicker", text: (sched.season ? "Season " + sched.season + " · " : "") + "Source: " + sched.siteName }),
+      // The series tag stands in for the kicker's accent line.
+      el("p", { className: "kicker kicker--tag" }, [U.tag(id), el("span", { text: (sched.season ? "Season " + sched.season + " · " : "") + "Source: " + sched.siteName })]),
       el("h1", { tabindex: "-1", text: s.name }),
       el("p", { className: "page-intro", text: s.desc }),
+      jumpRow,
       photo ? U.creditLine(photo) : null
     ]));
     U.$("series-head").appendChild(head);
@@ -173,6 +188,7 @@
       news.appendChild(el("p", { style: "margin-top:24px" }, [el("a", { className: "text-link", href: "news.html", text: "All news" })]));
     } else {
       news.appendChild(el("p", { className: "subtle", text: "No news yet. We only publish what " + s.site + " confirms." }));
+      emptyJump("news");
     }
     main.appendChild(news);
 
@@ -193,6 +209,7 @@
       });
       up.appendChild(ul);
     } else {
+      emptyJump("upcoming");
       up.appendChild(el("p", { className: "subtle", text: sched.weekends.length ? "The season is over. The next calendar appears here once " + sched.siteName + " publishes it." : "No schedule in the data yet for this series." }));
     }
     up.appendChild(el("p", { style: "margin-top:24px" }, [el("a", { className: "text-link", href: "calendar.html", text: "Full race calendar" }), " ", el("a", { className: "text-link", href: "planner.html", style: "margin-left:24px", text: "Plan your weekend" })]));
@@ -233,10 +250,17 @@
 
     /* History */
     if (history) {
-      var hist = section("history", "The story so far", history.summary);
-      hist.appendChild(el("p", null, [el("a", { className: "btn", href: "legacy.html#series-" + id, text: "Read the " + s.short + " history" })]));
+      // The full history entry (moved here from the Legacy page): facts, story, related links, sources.
+      var box = PP.guide && PP.guide.seriesHistoryHtml ? PP.guide.seriesHistoryHtml(id) : "";
+      var hist = section("history", "History");
+      if (box) hist.insertAdjacentHTML("beforeend", box);
       main.appendChild(hist);
+      // Links such as series.html?id=nascar#history arrive here; the section is built by script, so jump after load.
+      if (!box) emptyJump("history");
+      if (location.hash === "#history") window.addEventListener("load", function () { requestAnimationFrame(function () { hist.scrollIntoView({ block: "start", behavior: "instant" }); }); });
     }
+
+    if (!history) emptyJump("history");
 
     /* Driver photo credits */
     if (credits.length) {

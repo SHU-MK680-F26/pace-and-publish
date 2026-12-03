@@ -37,7 +37,7 @@ These weekends show up in the Calendar, Planner, Home and series pages next to t
 1. `data/series.js`: copy the template. `id` (lowercase-hyphen, never changes), `short` (tag text), `name`, `desc`, `site`/`siteUrl`, optional `photo` and `fetcher`.
 2. `css/tokens.css`: add `--series-<id>-bg`, `-fg`, `-ring` and `-bar` (news card hover bar) using palette colors only.
 3. `css/components.css`: add a `.tag--<id>` line and a `.card--text[data-series~="<id>"]` bar line next to the others (copy one and change the id).
-4. Optional: a history entry in `data/series-history.js` (Legacy page), and a fetcher in `scripts/refresh.py` (its name goes in `fetcher`).
+4. Optional: a history entry in `data/series-history.js` (shown under "History" on the series page), and a fetcher in `scripts/refresh.py` (its name goes in `fetcher`).
 
 The series then appears in the Series menu, the footer, every filter and on Home, and gets its own page at `series.html?id=<id>`. F1 Academy and Formula E fetchers already exist: add `fetcher: "f1_academy"` or `fetcher: "formula_e"` entries to bring them back.
 

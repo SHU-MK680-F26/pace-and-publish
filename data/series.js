@@ -27,7 +27,7 @@ window.PP = window.PP || {};
 window.PP.series = [
   {
     id: "formula-1", short: "F1", name: "Formula 1",
-    desc: "The top class of single-seater racing worldwide, run as a world championship since 1950.",
+    desc: "The top class of single-seater racing worldwide, a world championship decided across Grands Prix since 1950.",
     site: "formula1.com", siteUrl: "https://www.formula1.com",
     photo: "f1-zandvoort-2026-cadillac", fetcher: "formula_1"
   },
@@ -39,7 +39,7 @@ window.PP.series = [
   },
   {
     id: "wec", short: "WEC", name: "FIA World Endurance Championship",
-    desc: "A world championship for endurance racing, where several classes of cars share the track at once.",
+    desc: "A world championship for endurance racing since 2012, where several classes of cars share the track at once, including at the 24 Hours of Le Mans.",
     site: "fiawec.com", siteUrl: "https://www.fiawec.com",
     photo: "wec-spa-2024-start", fetcher: "wec"
   },
@@ -51,7 +51,7 @@ window.PP.series = [
   },
   {
     id: "imsa", short: "IMSA", name: "IMSA WeatherTech SportsCar Championship",
-    desc: "North America's top sports car series, racing prototypes and GT cars together, including the 12 Hours of Sebring.",
+    desc: "North America's top sports car series, racing prototypes and GT cars together at events such as the 12 Hours of Sebring. IMSA was founded in 1969; this championship began in 2014.",
     site: "results.imsa.com", siteUrl: "https://results.imsa.com/",
     sourceNote: "Schedules and results come from IMSA's official results service (results.imsa.com). imsa.com itself blocks automated reading, so IMSA headlines come from sportscar365.com, the fallback source the team chose.",
     photo: "imsa-sebring-2024", fetcher: "imsa"
