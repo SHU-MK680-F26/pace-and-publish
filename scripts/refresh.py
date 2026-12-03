@@ -2358,7 +2358,27 @@ def _registry():
 
 
 _DEATH_WORDS = ("died", "death", "fatal", "killed", "passed away", "tragic")
+# Headlines stay on the site until they are older than this many days, and each series keeps
+# at most its newest _NEWS_KEEP (decision of 2026-12-03). Each refresh adds what the official
+# sites list now and keeps earlier ones, with their headline and summary, within both limits.
+_NEWS_MAX_AGE_DAYS = 30
 _NEWS_KEEP = 10
+import datetime as _dt
+
+
+def _prune_news(items, today=None):
+    """Newest first, without duplicates: drops items dated more than _NEWS_MAX_AGE_DAYS ago,
+    then keeps the newest _NEWS_KEEP. An item with no date isn't aged out."""
+    today = today or _dt.date.today()
+    cutoff = (today - _dt.timedelta(days=_NEWS_MAX_AGE_DAYS)).isoformat()
+    seen, out = set(), []
+    for n in sorted(items, key=lambda x: x.get("date") or "9999", reverse=True):
+        url = n.get("sourceUrl")
+        if url in seen or (n.get("date") and n["date"][:10] < cutoff):
+            continue
+        seen.add(url)
+        out.append(n)
+    return out[:_NEWS_KEEP]
 
 
 def _now_iso():
@@ -2438,14 +2458,17 @@ def _build_series(name, site, raw, old_series):
                 "caption": None, "sourceUrl": n.get("sourceUrl")}
         item.update(old_captions.get(n.get("sourceUrl"), {}))
         news.append(item)
-    news.sort(key=lambda x: x.get("date") or "", reverse=True)
+    # Keep headlines from earlier runs that the site no longer lists, until they age out.
+    listed = set(n.get("sourceUrl") for n in news)
+    news += [dict(n) for n in (old_series or {}).get("news") or [] if n.get("sourceUrl") not in listed]
+    news = _prune_news(news)
     for u in raw.get("unmapped") or []:
         print("  unmapped session name (shown under the site's own name): %s" % u)
     return {
         "name": name, "siteName": site, "season": _season_now(raw), "fetchedAt": None,
         "weekends": [_weekend_season(_weekend_dates(w), raw.get("season")) for w in raw.get("weekends") or []],
         "lineups": raw.get("lineups") or [],
-        "news": news[:_NEWS_KEEP],
+        "news": news,
     }
 
 
@@ -2687,6 +2710,9 @@ def main():
             merged[sid] = out[sid]
         elif sid in old:
             merged[sid] = old[sid]
+    # Series not refreshed this run still lose headlines that have aged out.
+    for s in merged.values():
+        s["news"] = _prune_news(s.get("news") or [])
 
     if not no_captions and _api_captions_wanted(args):
         _caption_headlines(merged)

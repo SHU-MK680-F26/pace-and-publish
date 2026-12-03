@@ -248,8 +248,11 @@ a:hover { color: var(--color-link-hover); }
 @media (max-width: 599px) { .footer-inner { grid-template-columns: 1fr; } }
 
 /* ---------- Scroll reveal (Evelin): hidden state added by script only ---------- */
-.reveal-on .reveal { opacity: 0; transform: translateY(18px); transition: opacity 520ms var(--ease), transform 520ms var(--ease); }
-.reveal-on .reveal.is-in { opacity: 1; transform: none; }
+/* An animation on translate, not a transition on transform: each element keeps its own
+   transition and hover transform, so every card lifts the same way whether or not it was revealed. */
+.reveal-on .reveal { opacity: 0; translate: 0 18px; }
+.reveal-on .reveal.is-in { opacity: 1; translate: none; animation: reveal-in 520ms var(--ease); }
+@keyframes reveal-in { from { opacity: 0; translate: 0 18px; } }
 
 /* Arrival flash for #anchor targets (Ben) */
 .entry-flash { animation: flash 1.6s ease-out 1; }
@@ -259,7 +262,7 @@ a:hover { color: var(--color-link-hover); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal-on .reveal { opacity: 1; transform: none; }
+  .reveal-on .reveal { opacity: 1; translate: none; }
 }
 
 /* ---------- Print (Sanith's planner print view uses this) ---------- */

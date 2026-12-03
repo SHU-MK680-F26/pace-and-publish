@@ -16,7 +16,7 @@ All data are plain `.js` files that add to one global, `window.PP`. (A page open
 | `data/races.js` | `PP.races` | hand | Legacy |
 | `data/generated/schedule.js` | `PP.schedule` | `scripts/refresh.py` | Calendar, Planner, Home, series pages |
 | `data/generated/lineups.js` | `PP.lineups` | `scripts/refresh.py` (team colors kept from the last run) | series pages |
-| `data/generated/headlines.js` | `PP.headlines` | `scripts/refresh.py` (captions kept by `sourceUrl`) | News, Home, series pages |
+| `data/generated/headlines.js` | `PP.headlines` | `scripts/refresh.py` (captions kept by `sourceUrl`; headlines kept for 30 days, 10 newest per series) | News, Home, series pages |
 
 Each hand-written file starts with a commented TEMPLATE showing every field.
 
