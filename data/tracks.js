@@ -31,42 +31,42 @@
     { id: "monaco", name: "Circuit de Monaco", shortName: "Monaco", country: "Monaco",
       map: "map-monaco",
       detail: {"turns": "19", "turnsSource": {"title": "formula1.com circuit guide", "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-the-circuit-de-monaco.vFsmfGHr6RWyLFtxi58wi"}, "laps": "78", "raceDistance": "260.286 km", "lapRecord": "1:12.909", "lapRecordHolder": "Lewis Hamilton (2021)", "firstGrandPrix": "1950", "fact": "Racing first came to the streets of the Principality in 1929. The race was on the calendar in the first year of the Formula 1 World Championship, 1950, and has been on every calendar since 1955.", "event": "Formula 1 Louis Vuitton Grand Prix de Monaco 2026", "source": {"title": "formula1.com", "url": "https://www.formula1.com/en/racing/2026/monaco"}, "checked": "2026-11-12"},
-      lat: 43.7347, lng: 7.4206, series: ["formula-1"], type: "street",
+      lat: 43.7347, lng: 7.4206, series: ["formula-1", "formula-e"], type: "street",
       summary: "A short, tight street circuit through Monte Carlo and around the harbor of Monaco.",
       body: [
         "The Circuit de Monaco runs for 3.337 km (2.074 mi) on the city streets of Monte Carlo and La Condamine, looping around the harbor. It is so closely tied to Monte Carlo that it is often simply called by that name.",
-        "The Monaco Grand Prix is one of the three races in the Triple Crown of Motorsport. Watch how close the barriers are: on a street circuit this narrow, a small mistake ends a race."
+        "The Monaco Grand Prix is one of the three races in the Triple Crown of Motorsport. Watch how close the barriers are: on a street circuit this narrow, a small mistake ends a race. Formula E also races here, and since 2022 its Monaco E-Prix has used the full Grand Prix layout. No other Formula E race uses the same layout as a Formula One Grand Prix."
       ],
       facts: [{ label: "Length", value: "3.337 km" }],
       related: { terms: ["street-circuit", "triple-crown"] },
       photo: "track-monaco",
-      sources: [wiki("Circuit_de_Monaco"), f1Circuit("monaco", "Monaco Grand Prix circuit page"), racingCircuits("europe/monaco/monte-carlo.html", "Monte Carlo")] },
+      sources: [wiki("Circuit_de_Monaco"), f1Circuit("monaco", "Monaco Grand Prix circuit page"), racingCircuits("europe/monaco/monte-carlo.html", "Monte Carlo"), wiki("List_of_Formula_E_ePrix")] },
 
     { id: "silverstone", name: "Silverstone Circuit", shortName: "Silverstone", country: "United Kingdom",
       map: "map-silverstone", photo: "track-silverstone",
       detail: {"turns": "18", "turnsSource": {"title": "formula1.com circuit guide", "url": "https://www.formula1.com/en/latest/article/circuit-guide-everything-you-need-to-know-about-silverstone-2026.5Sl0O8g393enBWVIkjRzOr"}, "laps": "52", "raceDistance": "306.198 km", "lapRecord": "1:27.097", "lapRecordHolder": "Max Verstappen (2020)", "firstGrandPrix": "1950", "fact": "Silverstone hosted the first-ever round of the Formula 1 World Championship on May 13, 1950. Giuseppe Farina won it in an Alfa Romeo 158.", "event": "Formula 1 Pirelli British Grand Prix 2026", "source": {"title": "formula1.com", "url": "https://www.formula1.com/en/racing/2026/great-britain"}, "checked": "2026-11-12"},
-      lat: 52.0710, lng: -1.0160, series: ["formula-1", "motogp", "wec"], type: "permanent",
+      lat: 52.0710, lng: -1.0160, series: ["formula-1", "f1-academy", "motogp", "wec"], type: "permanent",
       summary: "The home of the British Grand Prix and the venue of the first Formula One World Championship race in 1950.",
       body: [
         "Silverstone sits near the villages of Silverstone and Whittlebury in Northamptonshire, England. It first hosted the British Grand Prix in 1948, and in 1950 it held the very first race of the new World Championship.",
-        "The British Grand Prix rotated between Silverstone, Aintree, and Brands Hatch from 1955 to 1986 before settling at Silverstone for good in 1987. The circuit has also hosted the British round of MotoGP."
+        "The British Grand Prix rotated between Silverstone, Aintree, and Brands Hatch from 1955 to 1986 before settling at Silverstone for good in 1987. The circuit has also hosted the British round of MotoGP, and F1 Academy first raced here in 2026."
       ],
       facts: [{ label: "First British GP", value: "1948" }, { label: "First World Championship race", value: "1950" }],
       related: { terms: ["grand-prix"] },
-      sources: [wiki("Silverstone_Circuit"), f1Circuit("great-britain", "British Grand Prix circuit page"), racingCircuits("europe/united-kingdom/silverstone.html", "Silverstone")] },
+      sources: [wiki("Silverstone_Circuit"), f1Circuit("great-britain", "British Grand Prix circuit page"), racingCircuits("europe/united-kingdom/silverstone.html", "Silverstone"), wiki("F1_Academy")] },
 
     { id: "monza", name: "Autodromo Nazionale Monza", shortName: "Monza", country: "Italy",
-      lat: 45.6206, lng: 9.2894, series: ["formula-1", "wec"], type: "permanent",
+      lat: 45.6206, lng: 9.2894, series: ["formula-1", "f1-academy", "wec"], type: "permanent",
       summary: "The \"Temple of Speed\": a 1922 circuit in a royal park near Milan, famous for long straights and fast corners.",
       body: [
         "Built in 1922 in the park of the Royal Villa of Monza, north of Milan, Monza was the world's fourth purpose-built racing circuit and the oldest in mainland Europe. The Grand Prix track is 5.793 km (3.600 mi) long, and the site also holds an old high-speed oval with steep banking that was restored in the 2010s.",
-        "The Italian Grand Prix has been held here every year since 1949 except 1980. Look for the long straights broken up by chicanes, and for named corners such as the Curva Grande, Lesmo, Variante Ascari, and the Curva Alboreto (formerly Parabolica)."
+        "The Italian Grand Prix has been held here every year since 1949 except 1980. Look for the long straights broken up by chicanes, and for named corners such as the Curva Grande, Lesmo, Variante Ascari, and the Curva Alboreto (formerly Parabolica). F1 Academy raced here in its first season, 2023."
       ],
       facts: [{ label: "Built", value: "1922" }, { label: "Length", value: "5.793 km" }, { label: "Nickname", value: "Temple of Speed" }],
       related: { terms: ["chicane", "banking", "drafting"] },
       map: "map-monza",
       photo: "track-monza",
-      sources: [wiki("Monza_Circuit"), f1Circuit("italy", "Italian Grand Prix circuit page"), F1_GLOSSARY_PT, racingCircuits("europe/italy/monza.html", "Monza")] },
+      sources: [wiki("Monza_Circuit"), f1Circuit("italy", "Italian Grand Prix circuit page"), F1_GLOSSARY_PT, racingCircuits("europe/italy/monza.html", "Monza"), wiki("F1_Academy")] },
 
     { id: "spa", name: "Circuit de Spa-Francorchamps", shortName: "Spa", country: "Belgium",
       lat: 50.4372, lng: 5.9714, series: ["formula-1", "wec"], type: "permanent",
@@ -108,53 +108,53 @@
       sources: [wiki("Interlagos_Circuit"), f1Circuit("brazil", "Sao Paulo Grand Prix circuit page"), racingCircuits("south-america/brazil/interlagos.html", "Interlagos")] },
 
     { id: "gilles-villeneuve", name: "Circuit Gilles Villeneuve", shortName: "Montreal", country: "Canada",
-      lat: 45.5006, lng: -73.5225, series: ["formula-1"], type: "street",
+      lat: 45.5006, lng: -73.5225, series: ["formula-1", "f1-academy"], type: "street",
       summary: "A 4.361 km circuit on Notre Dame Island in Montreal, the home of the Canadian Grand Prix.",
       body: [
         "Circuit Gilles Villeneuve is a 4.361 km (2.710 mi) track on Notre Dame Island in Montreal, Quebec. It is the venue of the Formula One Canadian Grand Prix.",
-        "Over the years it has also hosted the World Sportscar Championship, Champ Car, and NASCAR's Nationwide and Pinty's series. In 2011 it held the Canadian Grand Prix that set the record for the longest race in Formula One history."
+        "Over the years it has also hosted the World Sportscar Championship, Champ Car, and NASCAR's Nationwide and Pinty's series. In 2011 it held the Canadian Grand Prix that set the record for the longest race in Formula One history. F1 Academy has raced here every year since 2025."
       ],
       facts: [{ label: "Length", value: "4.361 km" }],
       map: "map-gilles-villeneuve",
       photo: "track-gilles-villeneuve",
-      sources: [wiki("Circuit_Gilles_Villeneuve"), f1Circuit("canada", "Canadian Grand Prix circuit page"), racingCircuits("north-america/canada/circuit-gilles-villeneuve,-montreal.html", "Circuit Gilles Villeneuve")] },
+      sources: [wiki("Circuit_Gilles_Villeneuve"), f1Circuit("canada", "Canadian Grand Prix circuit page"), racingCircuits("north-america/canada/circuit-gilles-villeneuve,-montreal.html", "Circuit Gilles Villeneuve"), wiki("F1_Academy")] },
 
     { id: "cota", name: "Circuit of the Americas", shortName: "COTA", country: "United States",
-      lat: 30.1328, lng: -97.6411, series: ["formula-1", "motogp", "wec"], type: "permanent",
+      lat: 30.1328, lng: -97.6411, series: ["formula-1", "f1-academy", "motogp", "wec"], type: "permanent",
       summary: "The first circuit in the United States purpose-built for Formula One, in Austin, Texas.",
       body: [
         "The Circuit of the Americas, or COTA, is a 5.514 km (3.426 mi) track in Austin, Texas. First proposed in 2010, it was the first circuit in the United States built specifically for Formula One.",
-        "The layout was drawn up by promoter Tavo Hellmund and 1993 motorcycle world champion Kevin Schwantz, with circuit designer Hermann Tilke. It has hosted the United States Grand Prix, MotoGP's Grand Prix of the Americas, World Endurance Championship rounds, and NASCAR."
+        "The layout was drawn up by promoter Tavo Hellmund and 1993 motorcycle world champion Kevin Schwantz, with circuit designer Hermann Tilke. It has hosted the United States Grand Prix, MotoGP's Grand Prix of the Americas, World Endurance Championship rounds, and NASCAR. F1 Academy ended its first season here in 2023 and returned in 2026."
       ],
       facts: [{ label: "Proposed", value: "2010" }, { label: "Length", value: "5.514 km" }],
       map: "map-cota",
       photo: "track-cota",
-      sources: [wiki("Circuit_of_the_Americas"), racingCircuits("north-america/usa/circuit-of-the-americas.html", "Circuit of the Americas")] },
+      sources: [wiki("Circuit_of_the_Americas"), racingCircuits("north-america/usa/circuit-of-the-americas.html", "Circuit of the Americas"), wiki("F1_Academy")] },
 
     { id: "marina-bay", name: "Marina Bay Street Circuit", shortName: "Singapore", country: "Singapore",
-      lat: 1.2914, lng: 103.8641, series: ["formula-1"], type: "street",
+      lat: 1.2914, lng: 103.8641, series: ["formula-1", "f1-academy"], type: "street",
       summary: "A harborside street circuit in central Singapore, home of the Singapore Grand Prix since 2008.",
       body: [
         "This 4.927 km (3.061 mi) street circuit runs around Marina Bay in the center of Singapore, in a harborside setting often compared to Monaco. It was designed by KBR, adapting an earlier proposal by Hermann Tilke, and joined the Formula One calendar in 2008.",
-        "The walls are close and the race is long and hot, so look for the safety car: every Singapore Grand Prix from 2008 to 2023 had at least one safety car period."
+        "The walls are close and the race is long and hot, so look for the safety car: every Singapore Grand Prix from 2008 to 2023 had at least one safety car period. F1 Academy raced here in 2024 and 2025."
       ],
       facts: [{ label: "First F1 race", value: "2008" }, { label: "Length", value: "4.927 km" }],
       related: { terms: ["street-circuit", "safety-car"] },
       map: "map-marina-bay",
       photo: "track-marina-bay",
-      sources: [wiki("Marina_Bay_Street_Circuit"), f1Circuit("singapore", "Singapore Grand Prix circuit page"), racingCircuits("asia/singapore/marina-bay-singapore.html", "Singapore Marina Bay")] },
+      sources: [wiki("Marina_Bay_Street_Circuit"), f1Circuit("singapore", "Singapore Grand Prix circuit page"), racingCircuits("asia/singapore/marina-bay-singapore.html", "Singapore Marina Bay"), wiki("F1_Academy")] },
 
     { id: "red-bull-ring", name: "Red Bull Ring", country: "Austria",
-      lat: 47.2197, lng: 14.7647, series: ["formula-1", "motogp"], type: "permanent",
+      lat: 47.2197, lng: 14.7647, series: ["formula-1", "f1-academy", "motogp"], type: "permanent",
       summary: "A hillside circuit in Spielberg that began as the Österreichring in 1970.",
       body: [
         "This 4.326 km (2.688 mi) circuit in Spielberg, Styria, opened as the Österreichring and hosted the Austrian Grand Prix every year from 1970 to 1987. It was later shortened and rebuilt as the A1-Ring, which hosted the race from 1997 to 2003.",
-        "After a long rebuild, it reopened as the Red Bull Ring on 15 May 2011. Formula One returned in 2014 and MotoGP in 2016. In 2020 and 2021 it hosted two Grands Prix a year in both series."
+        "After a long rebuild, it reopened as the Red Bull Ring on 15 May 2011. Formula One returned in 2014 and MotoGP in 2016. In 2020 and 2021 it hosted two Grands Prix a year in both series. F1 Academy held its very first round here in 2023."
       ],
       facts: [{ label: "First Austrian GP here", value: "1970" }, { label: "Reopened", value: "2011" }, { label: "Length", value: "4.326 km" }],
       map: "map-red-bull-ring",
       photo: "track-red-bull-ring",
-      sources: [wiki("Red_Bull_Ring"), f1Circuit("austria", "Austrian Grand Prix circuit page")] },
+      sources: [wiki("Red_Bull_Ring"), f1Circuit("austria", "Austrian Grand Prix circuit page"), wiki("F1_Academy"), official("F1 Academy: In stats, Palmowski smashes Qualifying record at the Las Vegas finale", "https://www.f1academy.com/Latest/7H7ExloPCHo7RHqTT96UoC/in-stats-palmowski-smashes-qualifying-record-at-f1-academys-las-vegas-finale")] },
 
     { id: "albert-park", name: "Albert Park Circuit", shortName: "Melbourne", country: "Australia",
       lat: -37.8497, lng: 144.9683, series: ["formula-1"], type: "street",
@@ -346,17 +346,17 @@
       sources: [wiki("Watkins_Glen_International"), racingCircuits("north-america/usa/watkins-glen.html", "Watkins Glen")] },
 
     { id: "long-beach", name: "Streets of Long Beach", shortName: "Long Beach", country: "United States",
-      lat: 33.7664, lng: -118.1928, series: ["indycar"], type: "street",
+      lat: 33.7664, lng: -118.1928, series: ["indycar", "formula-e"], type: "street",
       summary: "The street circuit of the Grand Prix of Long Beach, North America's longest-running major street race.",
       body: [
         "The Grand Prix of Long Beach is held on a street circuit in Long Beach, California. It began in 1975 and was a Formula One race, the United States Grand Prix West, from 1976 until it switched to the CART series in 1984.",
-        "Since 2009 it has been part of the unified IndyCar Series. It is the longest-running major street race in North America and the second-oldest continuously running event in American single-seater (open-wheel) racing, after the Indianapolis 500."
+        "Since 2009 it has been part of the unified IndyCar Series. It is the longest-running major street race in North America and the second-oldest continuously running event in American single-seater (open-wheel) racing, after the Indianapolis 500. Formula E also raced here, in 2015 and 2016."
       ],
       facts: [{ label: "First race", value: "1975" }, { label: "IndyCar Series since", value: "2009" }],
       related: { terms: ["street-circuit"] },
       map: "map-long-beach",
       photo: "track-long-beach",
-      sources: [wiki("Grand_Prix_of_Long_Beach"), racingCircuits("north-america/usa/long-beach.html", "Long Beach")] },
+      sources: [wiki("Grand_Prix_of_Long_Beach"), racingCircuits("north-america/usa/long-beach.html", "Long Beach"), wiki("Long_Beach_ePrix")] },
 
     { id: "road-america", name: "Road America", country: "United States",
       lat: 43.7975, lng: -87.9939, series: ["indycar", "nascar"], type: "permanent",

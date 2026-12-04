@@ -46,6 +46,32 @@ window.PP.photos = {
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026-08-23_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2026_STP_2948.jpg",
     "sourceSite": "Wikimedia Commons"
   },
+  "f1-academy-shanghai-2026": {
+    "src": "assets/images/photos/f1-academy-shanghai-2026.jpg",
+    "width": 1600,
+    "height": 900,
+    "alt": "A pink and blue Hitech F1 Academy car, Rachel Robertson's, at speed during qualifying in Shanghai in 2026.",
+    "caption": "2026 F1 Academy round in Shanghai (file photo)",
+    "author": "Liauzh",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_F1_Academy_Shanghai_-_Hitech_-_Rachel_Robertson_-_Qualifying.jpg",
+    "sourceSite": "Wikimedia Commons",
+    "changes": "resized"
+  },
+  "formula-e-berlin-2024": {
+    "src": "assets/images/photos/formula-e-berlin-2024.jpg",
+    "width": 1600,
+    "height": 900,
+    "alt": "A DS Penske Formula E car at the 2024 Berlin E-Prix, with a vintage aircraft on display behind it.",
+    "caption": "2024 Berlin E-Prix (file photo)",
+    "author": "Steffen Prößdorf",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024-05-12_Motorsport,_ABB_FIA_Formula_E_World_Championship,_Berlin_E-Prix_2024_STP_3054_by_Stepro.jpg",
+    "sourceSite": "Wikimedia Commons",
+    "changes": "resized"
+  },
   "motogp-silverstone-2014": {
     "src": "assets/images/photos/motogp-silverstone-2014.jpg",
     "width": 1600,

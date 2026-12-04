@@ -32,6 +32,18 @@ window.PP.series = [
     photo: "f1-zandvoort-2026-cadillac", fetcher: "formula_1"
   },
   {
+    id: "f1-academy", short: "F1 Academy", name: "F1 Academy",
+    desc: "An all-female single-seater series run by Formula 1, set up to bring the next generation of female drivers into motorsport.",
+    site: "f1academy.com", siteUrl: "https://www.f1academy.com",
+    photo: "f1-academy-shanghai-2026", fetcher: "f1_academy"
+  },
+  {
+    id: "formula-e", short: "Formula E", name: "ABB FIA Formula E World Championship",
+    desc: "The FIA's all-electric single-seater world championship.",
+    site: "fiaformulae.com", siteUrl: "https://www.fiaformulae.com",
+    photo: "formula-e-berlin-2024", fetcher: "formula_e"
+  },
+  {
     id: "motogp", short: "MotoGP", name: "MotoGP",
     desc: "The premier class of Grand Prix motorcycle racing, the oldest motorsport world championship.",
     site: "motogp.com", siteUrl: "https://www.motogp.com",

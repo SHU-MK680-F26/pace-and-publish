@@ -51,12 +51,16 @@
 }
 a.tag:hover { color: var(--tag-fg); filter: brightness(1.1); }
 .tag--formula-1 { --tag-bg: var(--series-formula-1-bg); --tag-fg: var(--series-formula-1-fg); --tag-ring: var(--series-formula-1-ring); }
+.tag--f1-academy { --tag-bg: var(--series-f1-academy-bg); --tag-fg: var(--series-f1-academy-fg); --tag-ring: var(--series-f1-academy-ring); }
+.tag--formula-e  { --tag-bg: var(--series-formula-e-bg);  --tag-fg: var(--series-formula-e-fg);  --tag-ring: var(--series-formula-e-ring); }
 .tag--motogp    { --tag-bg: var(--series-motogp-bg);    --tag-fg: var(--series-motogp-fg);    --tag-ring: var(--series-motogp-ring); }
 .tag--wec       { --tag-bg: var(--series-wec-bg);       --tag-fg: var(--series-wec-fg);       --tag-ring: var(--series-wec-ring); }
 .tag--nascar    { --tag-bg: var(--series-nascar-bg);    --tag-fg: var(--series-nascar-fg);    --tag-ring: var(--series-nascar-ring); }
 .tag--imsa      { --tag-bg: var(--series-imsa-bg);      --tag-fg: var(--series-imsa-fg);      --tag-ring: var(--series-imsa-ring); }
 .tag--indycar   { --tag-bg: var(--series-indycar-bg);   --tag-fg: var(--series-indycar-fg);   --tag-ring: var(--series-indycar-ring); }
 .card--text[data-series~="formula-1"] { --card-bar: var(--series-formula-1-bar); }
+.card--text[data-series~="f1-academy"] { --card-bar: var(--series-f1-academy-bar); }
+.card--text[data-series~="formula-e"] { --card-bar: var(--series-formula-e-bar); }
 .card--text[data-series~="motogp"]    { --card-bar: var(--series-motogp-bar); }
 .card--text[data-series~="wec"]       { --card-bar: var(--series-wec-bar); }
 .card--text[data-series~="nascar"]    { --card-bar: var(--series-nascar-bar); }
@@ -193,7 +197,9 @@ figure { margin: 0; }
 .card summary { cursor: pointer; color: var(--color-accent); font-weight: 700; font-size: var(--text-sm); }
 
 /* ---------- Series posters (Evelin's series cards) ---------- */
-.series-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+/* Four across: eight series make two even rows. */
+.series-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.series-grid .series-poster { aspect-ratio: 4 / 5; }
 .series-poster {
   position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
   aspect-ratio: 3 / 4.4; overflow: hidden; color: var(--color-text); text-decoration: none; background: var(--color-surface);
@@ -591,7 +597,7 @@ mark { background: var(--color-accent); color: var(--color-on-accent); padding: 
    ===================================================================== */
 @media (max-width: 1023px) {
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .series-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .series-grid .series-poster { aspect-ratio: 3 / 4.4; }
   .path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .path a { min-height: 320px; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }

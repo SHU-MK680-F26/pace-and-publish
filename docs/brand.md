@@ -9,12 +9,13 @@
 | `--raw-yellow` | `#F4C537` | Race-Paint Yellow | Primary buttons, links, focus ring |
 | `--raw-orange` | `#F64C1C` | Flaming-Hot Orange | Highlights, active states, accent wipes, live badges |
 | `--raw-navy` | `#14286C` | Night-Drive Navy | Panels (Instagram card, About sidebar). Never as text on black. |
+| `--raw-green` | `#1B5E3A` | British Racing Green | F1 Academy's series color only (tag fill, card bar). White text on it is 6.2:1. Never as text on black. |
 
 Every text/background pair used passes WCAG AA (lowest: orange on black, 5.5:1).
 
 **Rule:** components use only the semantic tokens in `css/tokens.css` (`--color-accent`, `--color-text`, ...), never raw hex or `--raw-*`. A rebrand means editing the raw palette in one file.
 
-Series are marked by text tags in palette colors only (no extra hues): F1 orange, MotoGP yellow, WEC white, IndyCar navy, NASCAR black with a yellow ring, IMSA black with an orange ring.
+Series are marked by text tags in palette colors: F1 orange, F1 Academy solid British Racing Green, Formula E black with a navy ring, MotoGP yellow, WEC white, IndyCar navy, NASCAR black with a yellow ring, IMSA black with an orange ring.
 
 ## Type
 

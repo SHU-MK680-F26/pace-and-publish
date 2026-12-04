@@ -220,6 +220,7 @@
 
   renderHeader();
   renderFooter();
+  U.seriesText();
   logoDrive();
   // Reveal runs after every page script has rendered its content.
   window.addEventListener("load", function () { U.reveal(); });

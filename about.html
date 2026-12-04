@@ -20,7 +20,7 @@
     <header class="page-head">
       <div class="stripe" aria-hidden="true"><span></span></div>
       <h1 tabindex="-1">About</h1>
-      <p class="page-intro">Every series. One feed. Pace &amp; Publish brings news, schedules and results for six racing series into one place, with a starter guide for new fans. Every fact comes from an official source.</p>
+      <p class="page-intro">Every series. One feed. Pace &amp; Publish brings news, schedules and results for <span data-series-count>eight</span> racing series into one place, with a starter guide for new fans. Every fact comes from an official source.</p>
     </header>
 
     <div class="about">
@@ -28,7 +28,7 @@
         <section class="about-block" aria-labelledby="story-title">
           <div class="stripe stripe--mini" aria-hidden="true"><span></span></div>
           <h2 id="story-title">Our story</h2>
-          <p>Following more than one racing series usually means checking several websites and apps to stay current. Pace &amp; Publish puts F1, MotoGP, WEC, NASCAR, IMSA and IndyCar in one place.</p>
+          <p>Following more than one racing series usually means checking several websites and apps to stay current. Pace &amp; Publish puts <span data-series-list>F1, F1 Academy, Formula E, MotoGP, WEC, NASCAR, IMSA and IndyCar</span> in one place.</p>
           <p>We started on Instagram, sharing quick updates on what's been officially announced. This site goes further: the latest news, a race calendar, a weekend planner that shows every session you follow in your own time zone, and a beginner's guide to the terms, tactics, tracks and history behind the sport.</p>
         </section>
 
@@ -70,7 +70,7 @@
         <h2>At a glance</h2>
         <dl>
           <div><dt>What it is</dt><dd>A fictional brand and student project (MK-680), Sacred Heart University</dd></div>
-          <div><dt>Covers</dt><dd id="covers">F1, MotoGP, WEC, NASCAR, IMSA and IndyCar</dd></div>
+          <div><dt>Covers</dt><dd data-series-list>F1, F1 Academy, Formula E, MotoGP, WEC, NASCAR, IMSA and IndyCar</dd></div>
           <div><dt>Built with</dt><dd>Claude (Anthropic), directed and reviewed by the team</dd></div>
           <div><dt>Affiliation</dt><dd>None with any series, team or circuit</dd></div>
         </dl>
@@ -92,11 +92,7 @@
 <script src="js/features/race-strip.js"></script>
 <script>
   PP.raceStrip.render();
-  /* The "Covers" line follows the series registry, so adding a series updates it. */
-  (function () {
-    var names = PP.series.map(function (s) { return s.short; });
-    document.getElementById("covers").textContent = names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
-  })();
+  /* Series names and counts on this page (data-series-list, data-series-count) are filled by js/layout.js. */
 </script>
 </body>
 </html>
