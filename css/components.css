@@ -404,7 +404,47 @@ tr.hl { background: var(--color-surface-2); box-shadow: inset 4px 0 0 var(--colo
 .media figcaption { position: relative; padding: 10px 14px 12px; font-size: 13px; color: var(--color-text-subtle); line-height: 1.45; background: var(--color-surface); }
 .media figcaption a { color: var(--color-text-muted); }
 .media-stack { display: grid; gap: var(--space-4); }
-.media--map img { aspect-ratio: auto; object-fit: contain; padding: var(--space-5); filter: invert(1) hue-rotate(180deg) brightness(1.05); background: var(--color-surface); }
+/* Track diagrams are black-on-white drawings; the filter turns them light. The black sits on the figure,
+   not the img, because the filter would invert an img background to white. */
+.media--map, .media--map figcaption { background: var(--color-bg); }
+.media--map img { aspect-ratio: auto; object-fit: contain; padding: var(--space-5); filter: invert(1) hue-rotate(180deg) brightness(1.05); background: transparent; }
+.media--map-as-is img { filter: none; }
+
+/* Carousel (js/features/carousel.js): slides stacked in one grid cell, one shown at a time.
+   Every image is 3:2 so the arrows can sit at the image's middle: a third of the carousel's width (cqw). */
+.carousel { position: relative; container-type: inline-size; }
+.carousel-slides { display: grid; }
+.carousel-slide { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity var(--speed) var(--ease), visibility 0s linear var(--speed); }
+.carousel-slide.is-current { visibility: visible; opacity: 1; transition: opacity var(--speed) var(--ease), visibility 0s; }
+.carousel-slide .media { height: 100%; }
+/* Keep the image zoom while the cursor is on the arrows or counter (they sit outside the figure). */
+.carousel:hover .media img { transform: scale(1.03); }
+.carousel .media--map img { aspect-ratio: 3 / 2; padding-inline: calc(44px + var(--space-3) * 2); }   /* clear the arrows */
+.carousel-btn {
+  position: absolute; top: calc(100cqw / 3); z-index: 2; display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; translate: 0 -50%; border: 1px solid var(--color-line); background: var(--color-bg); color: var(--color-text);
+  cursor: pointer; transition: background-color var(--speed), color var(--speed), border-color var(--speed), transform var(--speed) var(--ease);
+}
+.carousel-btn::before {
+  content: ""; width: 20px; height: 20px; background-color: currentColor;
+  -webkit-mask: var(--icon-arrow) center / contain no-repeat; mask: var(--icon-arrow) center / contain no-repeat;
+}
+.carousel-btn--prev { left: var(--space-3); }
+.carousel-btn--prev::before { transform: scaleX(-1); }
+.carousel-btn--next { right: var(--space-3); }
+.carousel-btn:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+/* The button slides 3px outward on hover. An invisible strip as wide as the slide trails behind it,
+   so a cursor at the inner edge stays on the button (no hover stutter, as with the lifting cards). */
+.carousel-btn--prev:hover { transform: translateX(-3px); }
+.carousel-btn--next:hover { transform: translateX(3px); }
+.carousel-btn::after { content: ""; position: absolute; top: -1px; bottom: -1px; width: 0; }
+.carousel-btn:hover::after { width: 4px; }
+.carousel-btn--prev::after { right: -4px; }
+.carousel-btn--next::after { left: -4px; }
+.carousel-count {
+  position: absolute; top: var(--space-3); right: var(--space-3); z-index: 2; margin: 0; padding: 4px 10px;
+  background: var(--color-bg); color: var(--color-text); font: 700 var(--text-sm)/1.2 var(--font-head); letter-spacing: 0.08em;
+}
 .back-to-map { font-size: var(--text-sm); font-weight: 700; }
 
 /* Terminology */

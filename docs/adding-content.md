@@ -43,7 +43,7 @@ The series then appears in the Series menu, the footer, every filter and on Home
 
 ## A racetrack
 
-File: `data/tracks.js`. Copy the template: `id`, `name`, `country`, `lat`/`lng` (decimal degrees), `series`, `type` (`permanent`, `street` or `oval`), `summary`, `body`, `sources`. Optional: `photo` and `map` (photo ids), `facts`, `related`, and a `detail` object like Monaco's (turns, laps, lap record).
+File: `data/tracks.js`. Copy the template: `id`, `name`, `country`, `lat`/`lng` (decimal degrees), `series`, `type` (`permanent`, `street` or `oval`), `summary`, `body`, `sources`. Optional: `photo` and `map` (photo ids; `map` may be a list, like Daytona's oval and road course), `facts`, `related`, and a `detail` object like Monaco's (turns, laps, lap record).
 
 The track gets a map marker, a list row, an entry on Racetracks and a count on Home automatically.
 

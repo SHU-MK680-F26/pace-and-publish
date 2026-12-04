@@ -83,10 +83,17 @@ a:hover { color: var(--color-link-hover); }
   transform-origin: left; animation: stripe-in 700ms 120ms var(--ease) both;
 }
 @keyframes stripe-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.stripe--mini { height: 12px; margin-bottom: var(--space-4); }
-.stripe--mini::before { width: 72px; height: 12px; background-size: 12px 12px; background-position: 0 0, 6px 6px; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
-.stripe--mini::after { left: 70px; height: 7px; right: 40%; }
-.stripe--mini span { display: none; }
+/* Mini stripe above section headers (Ben's, as on his Legacy and About pages): a smaller copy of the
+   page-head stripe. One row of 12px checks, a 7px orange bar over a shorter 3px yellow bar, every cut at
+   45 degrees. Half the column wide; three-quarters in About sections. */
+.stripe.stripe--mini { width: 50%; min-width: 300px; height: 12px; margin-bottom: 18px; }
+.about-block .stripe--mini { width: 75%; }
+.stripe--mini::before {
+  width: 96px; height: 12px; background-size: 24px 24px; background-position: 0 0, 12px 12px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+.stripe--mini::after { left: 97px; height: 7px; clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%); }
+.stripe--mini span { left: 92px; right: 34%; top: 9px; height: 3px; clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%); }
 
 .page-head { padding: var(--space-8) 0 var(--space-7); }
 .page-head h1:focus { outline: none; }
@@ -192,7 +199,10 @@ a:hover { color: var(--color-link-hover); }
   transition: background-color var(--speed), transform var(--speed) var(--ease), box-shadow var(--speed);
 }
 .nav-cta:hover { background: var(--color-text); color: var(--color-on-accent); transform: translateY(-2px); box-shadow: var(--shadow-lift); }
-.nav-cta[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--color-accent-2); }
+/* On its own page the button turns orange (hover still turns it white). */
+.nav-cta[aria-current="page"] { background: var(--color-accent-2); }
+.nav-cta[aria-current="page"]:hover { background: var(--color-text); }
+.nav-cta-item + .nav-cta-item { margin-left: var(--space-2); }
 
 .nav-toggle {
   display: none; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px;
@@ -232,6 +242,7 @@ a:hover { color: var(--color-link-hover); }
   .nav-menu.is-open { display: block; }
   .nav-desktop-only { display: none; }   /* e.g. Home: the logo links home on smaller screens */
   .nav-cta-item { margin: var(--space-4) 0 0; border-bottom: 0 !important; }
+  .nav-cta-item + .nav-cta-item { margin: var(--space-2) 0 0; }
   .nav-cta { width: 100%; justify-content: center; }
 }
 @media (max-width: 599px) {

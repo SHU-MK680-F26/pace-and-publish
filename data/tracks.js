@@ -1,6 +1,6 @@
 /* Pace & Publish data: racetracks
    Moved from Ben's starter guide (archive/brand-site-ben/website/script.js) with its text unchanged.
-   How to add an entry: docs/adding-content.md. Photos: "photo" and "map" are ids in data/photos.js.
+   How to add an entry: docs/adding-content.md. Photos: "photo" and "map" are ids in data/photos.js; "map" may be a list for a track with two layouts (Daytona, Indianapolis).
    Monaco, Silverstone and Suzuka carry Evelin's circuit detail (turns, laps, lap record) in "detail". Source helpers (wiki(), official(), ...) live in data/sources.js. */
 (function (S) {
   "use strict";
@@ -64,6 +64,8 @@
       ],
       facts: [{ label: "Built", value: "1922" }, { label: "Length", value: "5.793 km" }, { label: "Nickname", value: "Temple of Speed" }],
       related: { terms: ["chicane", "banking", "drafting"] },
+      map: "map-monza",
+      photo: "track-monza",
       sources: [wiki("Monza_Circuit"), f1Circuit("italy", "Italian Grand Prix circuit page"), F1_GLOSSARY_PT, racingCircuits("europe/italy/monza.html", "Monza")] },
 
     { id: "spa", name: "Circuit de Spa-Francorchamps", shortName: "Spa", country: "Belgium",
@@ -76,6 +78,7 @@
       facts: [{ label: "First Grand Prix", value: "1925" }, { label: "Length", value: "7.004 km" }],
       related: { terms: ["endurance-racing"] },
       photo: "track-spa",
+      map: "map-spa",
       sources: [wiki("Circuit_de_Spa-Francorchamps"), racingCircuits("europe/belgium/spa-francorchamps.html", "Spa-Francorchamps")] },
 
     { id: "suzuka", name: "Suzuka Circuit", shortName: "Suzuka", country: "Japan",
@@ -100,6 +103,8 @@
         "It first hosted the Brazilian Grand Prix in 1973. It has also hosted the World Endurance Championship from 2012 to 2014 and again from 2024, and Brazil's motorcycle Grand Prix in 1992."
       ],
       facts: [{ label: "Opened", value: "1940" }, { label: "First F1 race", value: "1973" }, { label: "Direction", value: "Counterclockwise" }],
+      map: "map-interlagos",
+      photo: "track-interlagos",
       sources: [wiki("Interlagos_Circuit"), f1Circuit("brazil", "Sao Paulo Grand Prix circuit page"), racingCircuits("south-america/brazil/interlagos.html", "Interlagos")] },
 
     { id: "gilles-villeneuve", name: "Circuit Gilles Villeneuve", shortName: "Montreal", country: "Canada",
@@ -110,6 +115,8 @@
         "Over the years it has also hosted the World Sportscar Championship, Champ Car, and NASCAR's Nationwide and Pinty's series. In 2011 it held the Canadian Grand Prix that set the record for the longest race in Formula One history."
       ],
       facts: [{ label: "Length", value: "4.361 km" }],
+      map: "map-gilles-villeneuve",
+      photo: "track-gilles-villeneuve",
       sources: [wiki("Circuit_Gilles_Villeneuve"), f1Circuit("canada", "Canadian Grand Prix circuit page"), racingCircuits("north-america/canada/circuit-gilles-villeneuve,-montreal.html", "Circuit Gilles Villeneuve")] },
 
     { id: "cota", name: "Circuit of the Americas", shortName: "COTA", country: "United States",
@@ -120,6 +127,8 @@
         "The layout was drawn up by promoter Tavo Hellmund and 1993 motorcycle world champion Kevin Schwantz, with circuit designer Hermann Tilke. It has hosted the United States Grand Prix, MotoGP's Grand Prix of the Americas, World Endurance Championship rounds, and NASCAR."
       ],
       facts: [{ label: "Proposed", value: "2010" }, { label: "Length", value: "5.514 km" }],
+      map: "map-cota",
+      photo: "track-cota",
       sources: [wiki("Circuit_of_the_Americas"), racingCircuits("north-america/usa/circuit-of-the-americas.html", "Circuit of the Americas")] },
 
     { id: "marina-bay", name: "Marina Bay Street Circuit", shortName: "Singapore", country: "Singapore",
@@ -131,6 +140,8 @@
       ],
       facts: [{ label: "First F1 race", value: "2008" }, { label: "Length", value: "4.927 km" }],
       related: { terms: ["street-circuit", "safety-car"] },
+      map: "map-marina-bay",
+      photo: "track-marina-bay",
       sources: [wiki("Marina_Bay_Street_Circuit"), f1Circuit("singapore", "Singapore Grand Prix circuit page"), racingCircuits("asia/singapore/marina-bay-singapore.html", "Singapore Marina Bay")] },
 
     { id: "red-bull-ring", name: "Red Bull Ring", country: "Austria",
@@ -141,6 +152,8 @@
         "After a long rebuild, it reopened as the Red Bull Ring on 15 May 2011. Formula One returned in 2014 and MotoGP in 2016. In 2020 and 2021 it hosted two Grands Prix a year in both series."
       ],
       facts: [{ label: "First Austrian GP here", value: "1970" }, { label: "Reopened", value: "2011" }, { label: "Length", value: "4.326 km" }],
+      map: "map-red-bull-ring",
+      photo: "track-red-bull-ring",
       sources: [wiki("Red_Bull_Ring"), f1Circuit("austria", "Austrian Grand Prix circuit page")] },
 
     { id: "albert-park", name: "Albert Park Circuit", shortName: "Melbourne", country: "Australia",
@@ -152,6 +165,8 @@
       ],
       facts: [{ label: "First F1 race", value: "1996" }],
       related: { terms: ["street-circuit"] },
+      map: "map-albert-park",
+      photo: "track-albert-park",
       sources: [wiki("Albert_Park_Circuit"), f1Circuit("australia", "Australian Grand Prix circuit page"), racingCircuits("australasia/australia/albert-park,-melbourne.html", "Albert Park, Melbourne")] },
 
     { id: "mugello", name: "Autodromo Internazionale del Mugello", shortName: "Mugello", country: "Italy",
@@ -162,6 +177,8 @@
         "Ferrari has owned it since 1988 and uses it for testing. It held its first Formula One race, the Tuscan Grand Prix, on 13 September 2020."
       ],
       facts: [{ label: "Turns", value: "15" }, { label: "Main straight", value: "1.141 km" }, { label: "First F1 race", value: "2020" }],
+      map: "map-mugello",
+      photo: "track-mugello",
       sources: [wiki("Mugello_Circuit"), racingCircuits("europe/italy/mugello.html", "Mugello")] },
 
     { id: "phillip-island", name: "Phillip Island Grand Prix Circuit", shortName: "Phillip Island", country: "Australia",
@@ -172,6 +189,8 @@
         "Built on the edge of the coast, the track has steep grades. It holds the highest track license from the FIM, motorcycling's world governing body, which allows MotoGP racing."
       ],
       facts: [{ label: "Racing since", value: "1928" }, { label: "Current circuit", value: "1952" }, { label: "Length", value: "4.448 km" }],
+      map: "map-phillip-island",
+      photo: "track-phillip-island",
       sources: [wiki("Phillip_Island_Grand_Prix_Circuit")] },
 
     { id: "assen", name: "TT Circuit Assen", shortName: "Assen", country: "Netherlands",
@@ -182,6 +201,8 @@
         "Assen is the only venue to have held a motorcycle Grand Prix every year since the world championship began in 1949, with the exception of 2020."
       ],
       facts: [{ label: "Built", value: "1955" }, { label: "Nickname", value: "Cathedral of Speed" }],
+      map: "map-assen",
+      photo: "track-assen",
       sources: [wiki("TT_Circuit_Assen"), racingCircuits("europe/netherlands/tt-circuit-assen.html", "TT Circuit Assen")] },
 
     { id: "sepang", name: "Sepang International Circuit", shortName: "Sepang", country: "Malaysia",
@@ -192,6 +213,8 @@
         "It hosted Formula One's Malaysian Grand Prix from 1999 to 2017 and is the venue of the Malaysian Motorcycle Grand Prix."
       ],
       facts: [{ label: "F1 Malaysian GP", value: "1999 to 2017" }, { label: "Length", value: "5.543 km" }],
+      map: "map-sepang",
+      photo: "track-sepang",
       sources: [wiki("Sepang_International_Circuit"), racingCircuits("asia/malaysia/sepang.html", "Sepang")] },
 
     { id: "jerez", name: "Circuito de Jerez", shortName: "Jerez", country: "Spain",
@@ -202,6 +225,8 @@
         "It went on to host the European Grand Prix in 1994 and 1997. In 2018 it was renamed Circuito de Jerez – Ángel Nieto in honor of the Spanish motorcycle racer. It hosts the Spanish motorcycle Grand Prix."
       ],
       facts: [{ label: "Opened", value: "1985" }, { label: "Length", value: "4.428 km" }],
+      map: "map-jerez",
+      photo: "track-jerez",
       sources: [wiki("Circuito_de_Jerez"), racingCircuits("europe/spain/jerez.html", "Jerez")] },
 
     { id: "le-mans", name: "Circuit de la Sarthe (Le Mans)", shortName: "Le Mans", country: "France",
@@ -213,6 +238,8 @@
       ],
       facts: [{ label: "24-hour layout", value: "13.626 km" }, { label: "Full throttle", value: "Up to 85%" }],
       related: { terms: ["endurance-racing", "triple-crown"], races: [] },
+      map: "map-le-mans",
+      photo: "track-le-mans",
       sources: [wiki("Circuit_de_la_Sarthe"), WEC_LE_MANS] },
 
     { id: "fuji", name: "Fuji Speedway", shortName: "Fuji", country: "Japan",
@@ -224,6 +251,8 @@
       ],
       facts: [{ label: "First races", value: "1966" }, { label: "Main straight", value: "1.475 km" }],
       related: { terms: ["road-course"] },
+      map: "map-fuji",
+      photo: "track-fuji",
       sources: [wiki("Fuji_Speedway"), racingCircuits("asia/japan/fuji-speedway.html", "Fuji Speedway")] },
 
     { id: "sebring", name: "Sebring International Raceway", shortName: "Sebring", country: "United States",
@@ -235,6 +264,8 @@
       ],
       facts: [{ label: "First race", value: "1950" }, { label: "Famous race", value: "12 Hours of Sebring" }],
       related: { terms: ["endurance-racing", "road-course"] },
+      map: "map-sebring",
+      photo: "track-sebring",
       sources: [wiki("Sebring_International_Raceway"), racingCircuits("north-america/usa/sebring.html", "Sebring")] },
 
     { id: "bahrain", name: "Bahrain International Circuit", shortName: "Bahrain", country: "Bahrain",
@@ -245,6 +276,8 @@
         "The venue has several layouts and has also hosted 24-hour endurance races."
       ],
       facts: [{ label: "Opened", value: "2004" }, { label: "Length", value: "5.412 km" }],
+      map: "map-bahrain",
+      photo: "track-bahrain",
       sources: [wiki("Bahrain_International_Circuit"), racingCircuits("middle-east/bahrain/bahrain-international-circuit.html", "Bahrain International Circuit")] },
 
     { id: "daytona", name: "Daytona International Speedway", shortName: "Daytona", country: "United States",
@@ -256,6 +289,8 @@
       ],
       facts: [{ label: "Opened", value: "1959" }, { label: "Main oval", value: "2.5 miles" }],
       related: { terms: ["tri-oval", "banking", "drafting"] },
+      map: ["map-daytona", "map-daytona-road"],
+      photo: "track-daytona",
       sources: [wiki("Daytona_International_Speedway"), racingCircuits("north-america/usa/daytona.html", "Daytona")] },
 
     { id: "talladega", name: "Talladega Superspeedway", shortName: "Talladega", country: "United States",
@@ -267,6 +302,8 @@
       ],
       facts: [{ label: "Built", value: "1969" }, { label: "Length", value: "2.66 miles" }],
       related: { terms: ["tri-oval", "restrictor-plate", "drafting"], tactics: ["drafting"] },
+      map: "map-talladega",
+      photo: "track-talladega",
       sources: [wiki("Talladega_Superspeedway"), racingCircuits("north-america/usa/talladega-superspeedway.html", "Talladega Superspeedway")] },
 
     { id: "bristol", name: "Bristol Motor Speedway", shortName: "Bristol", country: "United States",
@@ -278,6 +315,8 @@
       ],
       facts: [{ label: "Opened", value: "1961" }, { label: "Length", value: "0.533 miles" }],
       related: { terms: ["oval"] },
+      map: "map-bristol",
+      photo: "track-bristol",
       sources: [wiki("Bristol_Motor_Speedway"), racingCircuits("north-america/usa/bristol-motor-speedway.html", "Bristol Motor Speedway")] },
 
     { id: "indianapolis", name: "Indianapolis Motor Speedway", shortName: "Indianapolis", country: "United States",
@@ -289,6 +328,8 @@
       ],
       facts: [{ label: "Built", value: "1909" }, { label: "Oval", value: "2.5 miles" }, { label: "Banking", value: "About 9 degrees" }],
       related: { terms: ["oval", "banking", "grid", "triple-crown"] },
+      map: ["map-indianapolis", "map-indianapolis-road"],
+      photo: "track-indianapolis",
       sources: [wiki("Indianapolis_Motor_Speedway"), INDYCAR_INDY500, racingCircuits("north-america/usa/indianapolis-motor-speedway.html", "Indianapolis Motor Speedway")] },
 
     { id: "watkins-glen", name: "Watkins Glen International", shortName: "Watkins Glen", country: "United States",
@@ -300,6 +341,8 @@
       ],
       facts: [{ label: "Opened", value: "1956" }, { label: "US Grand Prix", value: "1961 to 1980" }],
       related: { terms: ["road-course"] },
+      map: "map-watkins-glen",
+      photo: "track-watkins-glen",
       sources: [wiki("Watkins_Glen_International"), racingCircuits("north-america/usa/watkins-glen.html", "Watkins Glen")] },
 
     { id: "long-beach", name: "Streets of Long Beach", shortName: "Long Beach", country: "United States",
@@ -311,6 +354,8 @@
       ],
       facts: [{ label: "First race", value: "1975" }, { label: "IndyCar Series since", value: "2009" }],
       related: { terms: ["street-circuit"] },
+      map: "map-long-beach",
+      photo: "track-long-beach",
       sources: [wiki("Grand_Prix_of_Long_Beach"), racingCircuits("north-america/usa/long-beach.html", "Long Beach")] },
 
     { id: "road-america", name: "Road America", country: "United States",
@@ -322,6 +367,8 @@
       ],
       facts: [{ label: "Racing since", value: "1955" }, { label: "Length", value: "4.048 miles" }, { label: "Turns", value: "14" }],
       related: { terms: ["road-course"] },
+      map: "map-road-america",
+      photo: "track-road-america",
       sources: [wiki("Road_America"), racingCircuits("north-america/usa/road-america.html", "Road America")] },
 
     { id: "laguna-seca", name: "Laguna Seca Raceway", shortName: "Laguna Seca", country: "United States",
@@ -334,6 +381,7 @@
       facts: [{ label: "Built", value: "1957" }, { label: "Length", value: "2.238 miles" }, { label: "Elevation change", value: "180 ft" }],
       related: { terms: ["road-course"] },
       photo: "track-laguna-seca",
+      map: "map-laguna-seca",
       sources: [wiki("Laguna_Seca"), INDYCAR_LAGUNA, racingCircuits("north-america/usa/laguna-seca.html", "Laguna Seca")] },
 
     { id: "mid-ohio", name: "Mid-Ohio Sports Car Course", shortName: "Mid-Ohio", country: "United States",
@@ -345,6 +393,8 @@
       ],
       facts: [{ label: "Length", value: "2.4 miles" }, { label: "Turns", value: "15" }],
       related: { terms: ["road-course"] },
+      map: "map-mid-ohio",
+      photo: "track-mid-ohio",
       sources: [wiki("Mid-Ohio_Sports_Car_Course"), racingCircuits("north-america/usa/mid-ohio.html", "Mid-Ohio")] },
 
     { id: "iowa", name: "Iowa Speedway", shortName: "Iowa", country: "United States",
@@ -356,6 +406,8 @@
       ],
       facts: [{ label: "First races", value: "2006" }, { label: "Length", value: "0.875 miles" }],
       related: { terms: ["oval"] },
+      map: "map-iowa",
+      photo: "track-iowa",
       sources: [wiki("Iowa_Speedway"), racingCircuits("north-america/usa/iowa-speedway.html", "Iowa Speedway")] }
   ];
 })(window.PP.sources);

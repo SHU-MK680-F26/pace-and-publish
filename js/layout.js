@@ -5,7 +5,8 @@
      <body data-page="news">          (the id of its NAV entry below)
      <div id="site-header"></div> <main id="main">…</main> <div id="site-footer"></div>
    To add a page: create the .html file from docs/page-template.html and add
-   ONE line to NAV (top level or inside a group's "children").
+   ONE line to NAV (top level or inside a group's "children"), or to CTA for a
+   button at the end of the nav (Calendar, Weekend planner).
    Groups with children: "series" fills itself from data/series.js.
    ===================================================================== */
 (function () {
@@ -16,7 +17,6 @@
     { id: "home", label: "Home", href: "index.html", desktopOnly: true },   // phones use the logo instead
     { id: "news", label: "News", href: "news.html" },
     { id: "series", label: "Series", children: "series" },
-    { id: "calendar", label: "Calendar", href: "calendar.html" },
     { id: "learn", label: "Learn", children: [
       { id: "terminology", label: "Terminology", href: "terminology.html", note: "Racing terms, A to Z" },
       { id: "tactics", label: "Tactics", href: "tactics.html", note: "How races are won" },
@@ -26,7 +26,11 @@
     ] },
     { id: "about", label: "About", href: "about.html" }
   ];
-  var CTA = { id: "planner", label: "Weekend planner", href: "planner.html" };
+  // Buttons at the end of the nav, after About, in this order. Yellow; orange on their own page.
+  var CTA = [
+    { id: "calendar", label: "Calendar", href: "calendar.html" },
+    { id: "planner", label: "Weekend planner", href: "planner.html" }
+  ];
   var INSTAGRAM = "https://www.instagram.com/paceandpublish/";
   PP.layout = { NAV: NAV, CTA: CTA, INSTAGRAM: INSTAGRAM };
 
@@ -95,9 +99,11 @@
       }
       ul.appendChild(li);
     });
-    ul.appendChild(U.el("li", { className: "nav-cta-item" }, [
-      U.el("a", { className: "nav-cta", href: CTA.href, "aria-current": page === CTA.id ? "page" : null, text: CTA.label })
-    ]));
+    CTA.forEach(function (c) {
+      ul.appendChild(U.el("li", { className: "nav-cta-item" }, [
+        U.el("a", { className: "nav-cta", href: c.href, "aria-current": page === c.id ? "page" : null, text: c.label })
+      ]));
+    });
 
     var nav = U.el("nav", { className: "main-nav", id: "main-nav", "aria-label": "Main" }, [ul]);
     var toggle = U.el("button", { type: "button", className: "nav-toggle", "aria-expanded": "false", "aria-controls": "main-nav", "aria-label": "Menu",
