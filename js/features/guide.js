@@ -58,7 +58,9 @@
           (rel[kind] || []).forEach(function (rid) { if (!BY[singular][rid]) warn(listName, item, "related " + singular + ' "' + rid + '" does not exist'); });
         });
         (item.sources || []).forEach(function (s) { if (!s || !s.title || !s.url) warn(listName, item, "a source is missing its title or url"); });
-        ["photo", "map"].forEach(function (f) { if (item[f] && !U.photo(item[f])) warn(listName, item, f + ' "' + item[f] + '" is not in data/photos.js'); });
+        ["photo", "map"].forEach(function (f) {   // "map" may be one id or a list (a track with two layouts)
+          [].concat(item[f] || []).forEach(function (pid) { if (!U.photo(pid)) warn(listName, item, f + ' "' + pid + '" is not in data/photos.js'); });
+        });
       });
     }
     check("terms", TERMS, ["id", "name", "series", "text", "sources"]);
@@ -137,6 +139,7 @@
   function figureHtml(id, extraClass) {
     var p = U.photo(id);
     if (!p) return "";
+    if (p.invert === false) extraClass = (extraClass || "") + " media--map-as-is";   // a map drawn on its own dark background
     return '<figure class="media' + (extraClass ? " " + extraClass : "") + '">' + U.img(id).outerHTML +
       "<figcaption>" + U.creditLine(p).innerHTML + (p.changes ? " (" + esc(p.changes) + ")" : "") + "</figcaption></figure>";
   }
@@ -193,6 +196,9 @@
       if (tf) applyTermFilter(tf.getAttribute("data-term-filter"));
     });
     $("term-shared").addEventListener("change", function () { applyTermFilter(); });
+    // terminology.html?set=flags opens with that set chosen (Home's quick-start links use this).
+    var startSet = U.param("set");
+    if (TOPICS.some(function (tp) { return tp.key === startSet; })) termTopic = startSet;
     applyTermFilter();
     beforeJump = function (target) {
       if (target.closest("#terms-list") && (target.hidden || target.closest("[hidden]"))) { termTopic = null; applyTermFilter("all"); }
@@ -262,7 +268,10 @@
     $("tracks-list").innerHTML = sortedTracks.map(function (t, i) {
       var d = t.detail || {};
       var racesHere = RACES.filter(function (r) { return r.track === t.id; }).map(function (r) { return ["race", r.id]; });
-      var media = (t.photo ? figureHtml(t.photo) : "") + (t.map ? figureHtml(t.map, "media--map") : "");
+      // Diagrams first, then the photo, in one carousel (a single figure is shown as is).
+      var slides = [].concat(t.map || []).map(function (id) { return figureHtml(id, "media--map"); })
+        .concat(t.photo ? [figureHtml(t.photo)] : []);
+      var media = PP.carousel ? PP.carousel.html(slides, "Track diagrams and photos of " + t.name) : slides.join("");
       var detailSources = [];
       if (d.source) detailSources.push({ title: d.source.title + (d.event ? ": " + d.event : ""), url: d.source.url });
       if (d.turnsSource) detailSources.push({ title: "Turn count: " + d.turnsSource.title, url: d.turnsSource.url });
@@ -306,6 +315,7 @@
       var li = e.target.closest && e.target.closest("#track-list li");
       if (li && map && markers[li.getAttribute("data-id")]) markers[li.getAttribute("data-id")].setStyle({ fillColor: "#F64C1C", radius: 8 });
     });
+    if (PP.carousel) PP.carousel.init();
     initMap();
   }
 

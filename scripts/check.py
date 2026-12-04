@@ -58,9 +58,10 @@ for pid, p in photos.items():
     if p.get("src") and not p.get("remote") and not os.path.exists(os.path.join(ROOT, p["src"])):
         problem("data/photos.js", 'photo "%s": file %s does not exist' % (pid, p["src"]))
 for rel in ["data/series.js", "data/tracks.js", "data/news.js"]:
-    for kind, pid in re.findall(r'\b(photo|map):\s*"([^"]+)"', read(rel)):
-        if pid not in photos:
-            problem(rel, '%s "%s" is not in data/photos.js' % (kind, pid))
+    for kind, val in re.findall(r'\b(photo|map):\s*("[^"]+"|\[[^\]]*\])', read(rel)):   # map may be a list
+        for pid in re.findall(r'"([^"]+)"', val):
+            if pid not in photos:
+                problem(rel, '%s "%s" is not in data/photos.js' % (kind, pid))
 
 # ---- news ----
 for n in js_json("data/news.js", "news"):

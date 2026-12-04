@@ -97,12 +97,11 @@
           <p class="p-count" data-count="legacy"></p>
         </a></li>
       </ol>
-      <ul class="stats" aria-label="What is in the guide">
-        <li><b data-num="terms">0</b><span>terms explained</span></li>
-        <li><b data-num="tactics">0</b><span>race tactics</span></li>
-        <li><b data-num="tracks">0</b><span>racetracks mapped</span></li>
-        <li><b data-num="races">0</b><span>historical races</span></li>
-      </ul>
+      <!-- Ben's quick-start term sets (PP.topics in data/terms.js), each opening Terminology with that set chosen. -->
+      <div class="quick-start" hidden>
+        <p class="quick-start-label" id="quick-start-title">Not sure where to begin? Try a short set of terms.</p>
+        <ul class="quick-start-sets" aria-labelledby="quick-start-title" data-quick-start></ul>
+      </div>
     </div>
   </section>
 

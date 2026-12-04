@@ -144,7 +144,7 @@
     if (!p) return null;
     var lic = p.licenseUrl ? U.outLink(p.licenseUrl, p.license) : p.license;
     return U.el("p", { className: className || "credit" }, [
-      (p.caption ? p.caption + " · " : "") + "Photo: " + p.author + ", ", lic, ", via ",
+      (p.caption ? p.caption + " · " : "") + (p.kind === "map" ? "Map: " : "Photo: ") + p.author + ", ", lic, ", via ",
       U.outLink(p.sourceUrl, p.sourceSite || "Wikimedia Commons")
     ]);
   };

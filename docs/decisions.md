@@ -41,3 +41,31 @@ Series covered: **F1, MotoGP, WEC, NASCAR, IMSA, IndyCar.** F1 Academy and Formu
 ## Publishing
 
 GitHub Pages serves `main` from the repository root. `_config.yml` keeps `archive/`, `docs/` and `scripts/` out of the published site.
+
+## 2026-12-03: Track diagrams for every track, from Wikimedia Commons
+
+RacingCircuits.info reserves all rights to its maps, so every Racetracks diagram comes from Wikimedia Commons under CC BY, CC BY-SA or public domain, credited in `data/photos.js` like a photo (the credit reads "Map:"). We prefer Will Pittenger's maps, which match the existing set, unless a newer drawing shows a changed layout (Albert Park, Marina Bay, Red Bull Ring, the 2024 oval maps). Maps more than about ten years old say when they were drawn. A track may list two maps (Daytona and Indianapolis: oval and road course). Maps are shown inverted to white on black; three drawn on their own dark background (Gilles Villeneuve, Albert Park, Le Mans) are shown as drawn (`invert: false`).
+
+## 2026-12-03: A photo for every track, saved locally
+
+Every Racetracks entry now has a photo from Wikimedia Commons (CC BY, CC BY-SA, CC0 or public domain), credited in `data/photos.js`. We chose photos that show the place itself (an aerial, a landmark corner or grandstand, or a race start) over close-ups of single cars or people. Photos are saved at 1280 px wide in `assets/images/tracks/track-<id>.jpg`, not loaded from Wikimedia, so a slow or blocked Wikimedia can't break the page; Spa and Laguna Seca, which were loaded remotely, were saved locally too. Mugello's panorama was cropped to 3:2 because the page crops photos to that shape anyway.
+
+## 2026-12-04: Track images in a carousel
+
+With a photo and one or two diagrams per track, each Racetracks entry now shows its images in one carousel (`js/features/carousel.js`): diagrams first, then the photo, with left and right arrows, a counter, and the arrow keys while focus is inside. Every slide is 3:2 and all slides share one grid cell, so the box keeps its height when the slide changes. An entry with a single image shows it without a carousel. Other pages can reuse it with `PP.carousel.html(slides, label)` and `PP.carousel.init()`.
+
+## 2026-12-04: Ben's mini stripe restored
+
+The small divider stripe above section headers (About, Legacy Races) had been simplified during the merge: two rows of 6px checks, no yellow bar, and a steeper cut on the orange bar. It now matches Ben's original (`archive/brand-site-ben/website/style.css`): one row of 12px checks, a 7px orange bar over a shorter 3px yellow bar, every cut at 45 degrees, half the column wide (three-quarters in About sections). It keeps the site's slide-in animation, like the page-head stripe.
+
+## 2026-12-04: Calendar as a nav button
+
+Calendar moved from the middle of the nav to the end, between About and Weekend planner, as a yellow button like Weekend planner. Both buttons live in `CTA` in `js/layout.js`, a list now, so another nav button is one more line there. Each button turns orange (`--color-accent-2`) on its own page, replacing the old orange underline. The footer links are unchanged.
+
+## 2026-12-04: Quick-start term sets on Home instead of the stats row
+
+The four stat boxes under Home's "New to racing? Start here" panels repeated the counts already on the panels (both came from Ben's home page). They're replaced by Ben's quick-start term sets (Starter Pack, Flags, Penalties, from `PP.topics` in `data/terms.js`), each linking to `terminology.html?set=<key>`, which opens Terminology with that set chosen. A new set appears on Home automatically; a set with no terms is left out.
+
+## Checkbox toggles look like filter buttons
+
+The "Upcoming weekends only" (Calendar) and "Include terms used in every series" (Terminology) checkboxes use `.chip`, so they match the filter buttons beside them: outlined when off, yellow when on. The old plain `.check` style was removed.
