@@ -64,7 +64,22 @@
       var k = n.getAttribute("data-count");
       n.textContent = k === "legacy" ? c.races + " races" : c[k] + " " + words[k];
     });
-    U.all("[data-num]").forEach(function (n) { n.textContent = c[n.getAttribute("data-num")]; });
+  }
+
+  // Ben's quick-start sets: one link per term set, opening Terminology with that set chosen.
+  function quickStart() {
+    var list = U.all("[data-quick-start]")[0];
+    var sets = (PP.topics || []).map(function (tp) {
+      var n = (PP.terms || []).filter(function (t) { return (t.topics || []).indexOf(tp.key) !== -1; }).length;
+      return n ? { tp: tp, n: n } : null;
+    }).filter(Boolean);
+    if (!list || !sets.length) return;
+    sets.forEach(function (x) {
+      list.appendChild(U.el("li", null, [U.el("a", { className: "btn btn--ghost", href: "terminology.html?set=" + encodeURIComponent(x.tp.key) }, [
+        x.tp.label, " ", U.el("span", { className: "quick-start-n", text: x.n + " terms" }), U.el("span", { className: "arrow", "aria-hidden": "true" })
+      ])]));
+    });
+    list.parentNode.hidden = false;
   }
 
   function render() {
@@ -74,6 +89,7 @@
     latestNews();
     posters();
     learnCounts();
+    quickStart();
   }
   PP.home = { render: render };
 })();

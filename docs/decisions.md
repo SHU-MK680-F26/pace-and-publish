@@ -61,3 +61,11 @@ The small divider stripe above section headers (About, Legacy Races) had been si
 ## 2026-12-04: Calendar as a nav button
 
 Calendar moved from the middle of the nav to the end, between About and Weekend planner, as a yellow button like Weekend planner. Both buttons live in `CTA` in `js/layout.js`, a list now, so another nav button is one more line there. Each button turns orange (`--color-accent-2`) on its own page, replacing the old orange underline. The footer links are unchanged.
+
+## 2026-12-04: Quick-start term sets on Home instead of the stats row
+
+The four stat boxes under Home's "New to racing? Start here" panels repeated the counts already on the panels (both came from Ben's home page). They're replaced by Ben's quick-start term sets (Starter Pack, Flags, Penalties, from `PP.topics` in `data/terms.js`), each linking to `terminology.html?set=<key>`, which opens Terminology with that set chosen. A new set appears on Home automatically; a set with no terms is left out.
+
+## Checkbox toggles look like filter buttons
+
+The "Upcoming weekends only" (Calendar) and "Include terms used in every series" (Terminology) checkboxes use `.chip`, so they match the filter buttons beside them: outlined when off, yellow when on. The old plain `.check` style was removed.

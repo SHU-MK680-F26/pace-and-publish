@@ -196,6 +196,9 @@
       if (tf) applyTermFilter(tf.getAttribute("data-term-filter"));
     });
     $("term-shared").addEventListener("change", function () { applyTermFilter(); });
+    // terminology.html?set=flags opens with that set chosen (Home's quick-start links use this).
+    var startSet = U.param("set");
+    if (TOPICS.some(function (tp) { return tp.key === startSet; })) termTopic = startSet;
     applyTermFilter();
     beforeJump = function (target) {
       if (target.closest("#terms-list") && (target.hidden || target.closest("[hidden]"))) { termTopic = null; applyTermFilter("all"); }
