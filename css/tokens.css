@@ -21,6 +21,7 @@
   --raw-yellow: #F4C537;  /* Race-Paint Yellow */
   --raw-orange: #F64C1C;  /* Flaming-Hot Orange */
   --raw-navy:   #14286C;  /* Night-Drive Navy */
+  --raw-green:  #1B5E3A;  /* British Racing Green: F1 Academy's series color only */
 
   /* ---------- 2. Semantic colors ---------- */
   --color-bg:            var(--raw-black);
@@ -51,10 +52,12 @@
   --header-solid: rgba(12, 12, 18, 0.94);
   --shadow-lift:  0 18px 40px rgba(0, 0, 0, 0.45);
 
-  /* ---------- Series markers (palette only, no new hues) ----------
+  /* ---------- Series markers (palette colors, plus green for F1 Academy) ----------
      Each series gets a fill, a text color and an optional ring.
      Add a series: add three lines here and an entry in data/series.js. */
   --series-formula-1-bg: var(--raw-orange); --series-formula-1-fg: var(--raw-black); --series-formula-1-ring: transparent;
+  --series-f1-academy-bg: var(--raw-green); --series-f1-academy-fg: var(--raw-white); --series-f1-academy-ring: transparent;
+  --series-formula-e-bg:  var(--raw-black); --series-formula-e-fg:  var(--raw-white); --series-formula-e-ring:  var(--raw-navy);
   --series-motogp-bg:    var(--raw-yellow); --series-motogp-fg:    var(--raw-black); --series-motogp-ring:    transparent;
   --series-wec-bg:       var(--raw-white);  --series-wec-fg:       var(--raw-black); --series-wec-ring:       transparent;
   --series-nascar-bg:    var(--raw-black);  --series-nascar-fg:    var(--raw-yellow); --series-nascar-ring:   var(--raw-yellow);
@@ -64,6 +67,8 @@
   --series-other-bg:     var(--raw-black);  --series-other-fg:     var(--raw-white); --series-other-ring:     rgba(234, 230, 224, 0.62);
   /* Accent bar on hovered news cards: the tag's fill, or its text color where the fill is black. */
   --series-formula-1-bar: var(--raw-orange);
+  --series-f1-academy-bar: var(--raw-green);
+  --series-formula-e-bar:  var(--raw-navy);
   --series-motogp-bar:    var(--raw-yellow);
   --series-wec-bar:       var(--raw-white);
   --series-nascar-bar:    var(--raw-yellow);

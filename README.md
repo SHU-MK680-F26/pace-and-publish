@@ -1,6 +1,6 @@
 # Pace & Publish
 
-The website for **Pace & Publish**, a fictional motorsport brand and student project (MK-680, Sacred Heart University). News, schedules, results and a starter guide for **F1, MotoGP, WEC, NASCAR, IMSA and IndyCar**, with the official source on every item.
+The website for **Pace & Publish**, a fictional motorsport brand and student project (MK-680, Sacred Heart University). News, schedules, results and a starter guide for **F1, F1 Academy, Formula E, MotoGP, WEC, NASCAR, IMSA and IndyCar**, with the official source on every item.
 
 It merges the four team sites (Ben, Evelin, Miranda, Sanith) into one. The originals are kept unchanged in [`archive/`](archive/).
 

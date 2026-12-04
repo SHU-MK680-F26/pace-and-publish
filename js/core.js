@@ -77,6 +77,26 @@
   U.series = function (id) { return seriesById[id] || null; };
   U.seriesIds = function () { return (PP.series || []).map(function (s) { return s.id; }); };
 
+  /* Text that names or counts the series follows data/series.js, so adding a series updates it.
+     <span data-series-count>eight</span>          -> the number as a word ("data-cap" capitalizes it)
+     <span data-series-list>F1, ... and IndyCar</span> -> short names joined with commas and "and"
+     <p data-series-list=" · ">F1 · ...</p>          -> short names joined with that separator
+     Keep the current text in the HTML as the fallback. js/layout.js runs this on every page. */
+  var NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+  U.seriesText = function () {
+    var list = PP.series || [], n = list.length;
+    if (!n) return;
+    var word = NUMBER_WORDS[n] || String(n);
+    var names = list.map(function (s) { return s.short; });
+    U.all("[data-series-count]").forEach(function (el) {
+      el.textContent = el.hasAttribute("data-cap") ? word.charAt(0).toUpperCase() + word.slice(1) : word;
+    });
+    U.all("[data-series-list]").forEach(function (el) {
+      var sep = el.getAttribute("data-series-list");
+      el.textContent = sep ? names.join(sep) : (n > 1 ? names.slice(0, -1).join(", ") + " and " + names[n - 1] : names[0]);
+    });
+  };
+
   // A series tag: <span class="tag tag--wec">WEC</span>. "all" and "other" are Ben's guide keys.
   U.tag = function (id, asLink) {
     var s = seriesById[id];

@@ -2504,7 +2504,7 @@ def _summary(sid, s):
 _CAPTION_FIELDS = ("caption", "summary", "captionBy", "captionedAt")
 _CAPTION_MODEL = "claude-opus-5-5"
 _CAPTION_MAX_CHARS = 16000      # article text sent per headline (plenty for a news story)
-_CAPTION_SYSTEM = """You write news-card text for Pace & Publish, a motorsport news brand (a student project) that covers F1, MotoGP, WEC, NASCAR, IMSA and IndyCar. Each card links to an official article. Readers are fans who follow several series and check in quickly.
+_CAPTION_SYSTEM = """You write news-card text for Pace & Publish, a motorsport news brand (a student project) that covers F1, F1 Academy, Formula E, MotoGP, WEC, NASCAR, IMSA and IndyCar. Each card links to an official article. Readers are fans who follow several series and check in quickly.
 
 For the article, write two things:
 1. HEADLINE: one short sentence of 6 to 14 words that states the news. It appears on every card.

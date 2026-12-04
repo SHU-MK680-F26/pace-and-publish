@@ -5,6 +5,10 @@
   "use strict";
   var PP = window.PP;
   var SOURCES_CHECKED = S.SOURCES_CHECKED, wiki = S.wiki, GLOSSARY = S.GLOSSARY, official = S.official, F1_GLOSSARY_AE = S.F1_GLOSSARY_AE, F1_GLOSSARY_FJ = S.F1_GLOSSARY_FJ, F1_GLOSSARY_KO = S.F1_GLOSSARY_KO, F1_GLOSSARY_PT = S.F1_GLOSSARY_PT, F1_GLOSSARY_UZ = S.F1_GLOSSARY_UZ, f1Circuit = S.f1Circuit, MOTOGP_GLOSSARY = S.MOTOGP_GLOSSARY, WEC_ABOUT = S.WEC_ABOUT, WEC_LE_MANS = S.WEC_LE_MANS, INDYCAR_BASICS = S.INDYCAR_BASICS, FLAGS = S.FLAGS, racingCircuits = S.racingCircuits, INDYCAR_GLOSSARY = S.INDYCAR_GLOSSARY, INDYCAR_LAGUNA = S.INDYCAR_LAGUNA, INDYCAR_INDY500 = S.INDYCAR_INDY500;
+  var FE_RULES = official("Formula E: Rules and Regulations", "https://www.fiaformulae.com/en/rules-and-regulations");
+  var FE_CARS = official("Formula E: Cars and Technology", "https://www.fiaformulae.com/en/discover/cars-and-technology");
+  var FE_FORMAT_2027 = official("Formula E: Explained, the new sporting format for the 2026/27 season (12 Nov 2026)", "https://www.fiaformulae.com/en/news/explainers/explained-formula-es-new-sporting-format-for-the-202627-season");
+  var F1A_FAQ = official("F1 Academy: Frequently Asked Questions", "https://www.f1academy.com/About/FAQ");
 
   /* =====================================================================
      CONTENT: TOPICS
@@ -254,9 +258,11 @@
     { id: "hole-shot", name: "Hole shot", series: ["motogp"],
       text: "Leading the race into the first corner after the start.",
       related: { terms: ["grid"] }, sources: [MOTOGP_GLOSSARY] },
-    { id: "night-race", name: "Night race", forms: ["night races"], series: ["formula-1"],
-      text: "A race held after dark under floodlights. The 2008 Singapore Grand Prix was the first night race in F1.",
-      related: { tracks: ["marina-bay"] }, sources: [F1_GLOSSARY_KO] },
+    { id: "night-race", name: "Night race", forms: ["night races"], series: ["formula-1", "f1-academy", "formula-e"],
+      text: "A race held after dark under floodlights. The 2008 Singapore Grand Prix was the first night race in F1. F1 Academy ends its season under the lights in Las Vegas, and Formula E held its first night race in Tokyo in 2026.",
+      related: { tracks: ["marina-bay"] }, sources: [F1_GLOSSARY_KO,
+        official("F1 Academy: In stats, Palmowski smashes Qualifying record at the Las Vegas finale", "https://www.f1academy.com/Latest/7H7ExloPCHo7RHqTT96UoC/in-stats-palmowski-smashes-qualifying-record-at-f1-academys-las-vegas-finale"),
+        official("Formula E: Vote for the FIA Action of the Year Award", "https://www.fiaformulae.com/en/news/drivers/vote-have-your-say-for-the-fia-action-of-the-year-award")] },
 
     /* Track */
     { id: "kerb", name: "Kerb", aka: ["Curb"], forms: ["kerbs", "curbs"], series: ["all"],
@@ -288,9 +294,9 @@
     { id: "constructor", name: "Constructor", forms: ["constructors"], series: ["formula-1"],
       text: "Formula One's official word for a team. Each team must design and build its own car, and the teams compete for the Constructors' Championship.",
       related: { races: ["british-gp-1950", "brazil-2008"] }, sources: [F1_GLOSSARY_AE] },
-    { id: "halo", name: "Halo", series: ["formula-1"],
-      text: "A curved titanium bar above and around the cockpit that helps protect the driver in a crash. F1 introduced it in 2018.",
-      sources: [F1_GLOSSARY_FJ] },
+    { id: "halo", name: "Halo", series: ["formula-1", "f1-academy", "formula-e"],
+      text: "A curved titanium bar above and around the cockpit that helps protect the driver in a crash. F1 introduced it in 2018, and the FIA also requires it in Formula E and in Formula 4 cars, the level F1 Academy races at.",
+      sources: [F1_GLOSSARY_FJ, wiki("Halo_(safety_device)"), wiki("F1_Academy")] },
     { id: "lean-angle", name: "Lean angle", series: ["motogp"],
       text: "How far a rider tips the bike over in a corner. MotoGP riders lean beyond 65 degrees, low enough to touch the track with their knees and elbows.",
       related: { terms: ["highside", "lowside"] }, sources: [MOTOGP_GLOSSARY] },
@@ -299,6 +305,47 @@
       related: { terms: ["lowside", "lean-angle"] }, sources: [MOTOGP_GLOSSARY] },
     { id: "lowside", name: "Lowside", forms: ["lowsides"], series: ["motogp"],
       text: "A crash in which the front or rear tire loses grip and the bike slides out on its side. Lowsides are common in wet conditions.",
-      related: { terms: ["highside", "lean-angle"] }, sources: [MOTOGP_GLOSSARY] }
+      related: { terms: ["highside", "lean-angle"] }, sources: [MOTOGP_GLOSSARY] },
+
+    /* Added in round 4 with F1 Academy and Formula E (official sources: fiaformulae.com, f1academy.com). */
+    { id: "standing-start", name: "Standing start", forms: ["standing starts"], series: ["all"],
+      text: "A start in which every car waits, stopped, in its grid slot until the lights go out. The other kind is a rolling start, where the field is already moving behind a pace or safety car. In Formula E, cars line up on a dummy grid just behind the real one first, then roll forward into their slots.",
+      related: { terms: ["grid", "formation-lap", "jump-start"] }, sources: [GLOSSARY, wiki("Standing_start"), FE_RULES] },
+    { id: "countback", name: "Countback", series: ["all"],
+      text: "The way a tie on points is broken at the end of a season: the driver or team with more wins ranks higher, and if those are equal too, more second places, then more thirds, and so on. Formula E's rules use countback for all three of its titles.",
+      related: { terms: ["podium"] }, sources: [FE_RULES] },
+    { id: "e-prix", name: "E-Prix", forms: ["E-Prixs"], series: ["formula-e"],
+      text: "Formula E's name for a race, from Grand Prix. From the 2027 season the standard E-Prix lasts 40 minutes, uses a low-downforce setup to save energy, includes a compulsory Pit Boost stop, and is the main race at every event.",
+      related: { terms: ["e-prix-unleashed", "double-header", "pit-boost"] }, sources: [FE_FORMAT_2027, FE_RULES] },
+    { id: "e-prix-unleashed", name: "E-Prix Unleashed", series: ["formula-e"],
+      text: "A 25-minute race added to Formula E for the 2027 season, run at double-header weekends alongside a standard E-Prix. Cars use their high-downforce setup for more grip in the corners, and there is no Pit Boost. It pays the same points as an E-Prix.",
+      related: { terms: ["e-prix", "attack-mode", "downforce"] }, sources: [FE_FORMAT_2027] },
+    { id: "double-header", name: "Double-header", forms: ["double-headers"], series: ["formula-e"],
+      text: "A race weekend with two races at the same event. In Formula E, from 2027 one is a standard E-Prix and the other an E-Prix Unleashed, and each has its own qualifying session, starting grid and championship points.",
+      related: { terms: ["e-prix", "e-prix-unleashed", "qualifying"] }, sources: [FE_RULES, FE_FORMAT_2027] },
+    { id: "attack-mode", name: "Attack Mode", series: ["formula-e"],
+      text: "A burst of extra power that a Formula E driver earns by arming it and then driving off the racing line through a marked Activation Zone. The slower line costs time; the reward is 150 kW more, for 6 minutes in both race formats from 2027. Attack Mode was introduced in the 2018/19 season.",
+      related: { terms: ["racing-line", "e-prix"], tactics: ["attack-mode-timing"] }, sources: [FE_RULES, FE_FORMAT_2027] },
+    { id: "pit-boost", name: "Pit Boost", series: ["formula-e"],
+      text: "A compulsory 30-second stop during a Formula E E-Prix that recharges the battery by about 10 percent (3.85 kWh). Drivers must take it while their battery charge is between 40 and 60 percent, and each team has only one charger, so its two cars can't stop at the same time.",
+      related: { terms: ["pit-stop", "pit-lane", "e-prix"], tactics: ["pit-boost-timing", "double-stack"] }, sources: [FE_RULES] },
+    { id: "duels", name: "Duels", series: ["formula-e"], autolink: false,
+      text: "The knockout stage of Formula E qualifying. Drivers are split into two groups, and the fastest from each group go head to head in quarter-finals, semi-finals and a final. The winner of the final takes pole position. From the 2026/27 season, all eight drivers in the Duels score points, from 4 for the winner of the final down to 1 for each beaten quarter-finalist, plus 1 more for pole position.",
+      related: { terms: ["qualifying", "pole-position"] }, sources: [FE_RULES, FE_FORMAT_2027] },
+    { id: "regeneration", name: "Regeneration", aka: ["Regen"], series: ["formula-1", "formula-e"],
+      text: "Turning a car's speed back into electricity under braking, by running the electric motors in reverse to recharge the battery. In Formula E it is a big part of managing energy over a race; the GEN3 car could recover up to 600 kW using motors on both axles. Formula 1's hybrid power units do the same with the MGU-K, which from 2026 can recover energy much faster than before.",
+      related: { terms: ["attack-mode"], tactics: ["energy-management"] }, sources: [FE_CARS, wiki("Regenerative_braking"), F1_GLOSSARY_KO] },
+    { id: "reverse-grid-race", name: "Reverse Grid Race", forms: ["reverse grid races", "reverse grid"], series: ["f1-academy"],
+      text: "An F1 Academy race in which the top eight from qualifying start in reverse order, so the eighth-fastest driver starts first. Points go to the top eight, with 10 for the winner.",
+      related: { terms: ["feature-race", "qualifying", "grid"] }, sources: [F1A_FAQ, GLOSSARY] },
+    { id: "feature-race", name: "Feature Race", forms: ["feature races"], series: ["f1-academy"],
+      text: "The main F1 Academy race of a weekend, started in qualifying order. Points go to the top ten, with 25 for the winner, and the driver on pole for this race earns 2 more points.",
+      related: { terms: ["reverse-grid-race", "pole-position"] }, sources: [F1A_FAQ] },
+    { id: "opening-race", name: "Opening Race", series: ["f1-academy"], autolink: false,
+      text: "A third F1 Academy race held at some rounds, such as Montreal and Austin in 2026, to make up for races lost elsewhere. Its grid is set by each driver's second-fastest time in qualifying, and it pays the same points as the Feature Race.",
+      related: { terms: ["feature-race", "reverse-grid-race"] }, sources: [F1A_FAQ, wiki("F1_Academy")] },
+    { id: "wild-card", name: "Wild Card", aka: ["Wild Card driver", "wildcard"], forms: ["wild cards", "wildcards"], series: ["f1-academy", "motogp"],
+      text: "A driver or rider entered for a single round rather than the whole season. In F1 Academy, the Wild Card driver usually comes from the region where the race is held and can score points in the drivers' standings. In MotoGP, how many wildcard entries a manufacturer may run is part of the concessions system, so manufacturers that are behind get more.",
+      related: { terms: ["grid"] }, sources: [wiki("F1_Academy"), F1A_FAQ, MOTOGP_GLOSSARY] }
   ];
 })(window.PP.sources);

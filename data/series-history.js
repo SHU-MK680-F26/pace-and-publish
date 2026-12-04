@@ -108,6 +108,38 @@
       ],
       related: { terms: ["endurance-racing", "stint", "road-course"], tracks: ["daytona", "sebring", "watkins-glen", "long-beach", "road-america", "laguna-seca"] },
       sources: [wiki("International_Motor_Sports_Association"), wiki("IMSA_SportsCar_Championship"), official("IMSA: Official results (2026 WeatherTech SportsCar Championship events)", "https://results.imsa.com/")] },
+    { key: "f1-academy", label: "F1 Academy", name: "F1 Academy",
+      desc: "An all-female single-seater championship created by Formula 1 in 2022, racing on Formula 1 weekends since 2024.",
+      facts: [
+        { label: "Announced", value: "18 November 2022" },
+        { label: "First season", value: "2023" },
+        { label: "Car", value: "Tatuus F4-T421" },
+        { label: "First champion", value: "Marta García (2023)" }
+      ],
+      body: [
+        "Formula 1 announced F1 Academy on 18 November 2022, as an all-female series to help young drivers make the step from karting into single-seater racing. Susie Wolff became its managing director in March 2023. The first season, in 2023, had seven race weekends with three races each and ended as a support race at the United States Grand Prix in Austin. Marta García won the first title.",
+        "Since 2024 the series has raced only on Formula 1 weekends, and every Formula 1 team backs one driver, whose car carries that team's livery. All cars use the same Tatuus F4-T421 chassis, a 1.4-litre turbocharged engine and Pirelli tires. Drivers must be between 16 and 25 and usually race no more than two seasons. Abbi Pulling won the 2024 title with nine wins, a series record, Doriane Pin won in 2025 and Alisha Palmowski in 2026, when Campos Racing became the first team other than PREMA Racing to win the Teams' title."
+      ],
+      related: { terms: ["grid", "qualifying", "pole-position", "podium"], tracks: ["red-bull-ring", "monza", "cota", "marina-bay", "gilles-villeneuve", "silverstone"] },
+      sources: [wiki("F1_Academy"),
+        official("F1 Academy: In stats, Palmowski smashes Qualifying record at the Las Vegas finale", "https://www.f1academy.com/Latest/7H7ExloPCHo7RHqTT96UoC/in-stats-palmowski-smashes-qualifying-record-at-f1-academys-las-vegas-finale"),
+        official("F1 Academy: official website", "https://www.f1academy.com")] },
+    { key: "formula-e", label: "Formula E", name: "Formula E",
+      desc: "The FIA's championship for electric single-seaters, first raced in Beijing in 2014 and a world championship since 2020/21.",
+      facts: [
+        { label: "First race", value: "Beijing, September 2014" },
+        { label: "World Championship since", value: "2020/21" },
+        { label: "First champion", value: "Nelson Piquet Jr." },
+        { label: "Car from 2027", value: "GEN4" }
+      ],
+      body: [
+        "Formula E began as an idea that FIA president Jean Todt put to Alejandro Agag in Paris in 2011: an electric single-seater series racing in city centres. The first race was held in Beijing in September 2014, and most races still run on temporary street circuits. Early batteries couldn't last a whole race, so drivers swapped to a second car halfway through until the GEN2 car arrived in 2018/19. Nelson Piquet Jr. won the first title by a single point at London's Battersea Park.",
+        "From 2020/21 the FIA gave Formula E world championship status, the first single-seater series outside Formula 1 to receive it, and Nyck de Vries became its first World Champion. Jean-Eric Vergne is the only driver to win back-to-back titles. The GEN3 car arrived in 2022/23, and the 2027 season, which starts in Mexico City on 16 January, is the first with the GEN4 car."
+      ],
+      related: { terms: ["street-circuit", "qualifying", "pole-position", "pit-stop"], tracks: ["monaco", "long-beach"] },
+      sources: [wiki("Formula_E"),
+        official("Formula E: Who are all the Formula E champions?", "https://www.fiaformulae.com/en/news/drivers/history-who-are-all-the-formula-e-champions-from-seasons-1-to-11"),
+        official("Formula E: Vandoorne to drive in Abu Dhabi F1 practice (2027 season start)", "https://www.fiaformulae.com/en/news/drivers/formula-e-champ-vandoorne-to-drive-in-abu-dhabi-f1-practice")] },
     { key: "other", label: "Other", name: "Other series",
       desc: "Sports car, endurance, and national championships that have also raced at these tracks over the years.",
       sources: [] }

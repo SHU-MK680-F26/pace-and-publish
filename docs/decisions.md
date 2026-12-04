@@ -27,7 +27,7 @@ Agreed on 2026-11-23 when the four team sites were merged. Change them on purpos
 
 ## Scope (2026-11-23)
 
-Series covered: **F1, MotoGP, WEC, NASCAR, IMSA, IndyCar.** F1 Academy and Formula E fetchers are kept in `scripts/refresh.py`, switched off; adding them back is a registry entry.
+Series covered: **F1, F1 Academy, Formula E, MotoGP, WEC, NASCAR, IMSA, IndyCar.** F1 Academy and Formula E were brought back in round 4 with Miranda's fetchers (`f1_academy`, `formula_e` in `scripts/refresh.py`). Formula E's calendar uses fiaformulae.com's own short circuit names (for example "Americas" for Circuit of The Americas); they are shown as the source gives them.
 
 ## Open items
 
@@ -69,3 +69,13 @@ The four stat boxes under Home's "New to racing? Start here" panels repeated the
 ## Checkbox toggles look like filter buttons
 
 The "Upcoming weekends only" (Calendar) and "Include terms used in every series" (Terminology) checkboxes use `.chip`, so they match the filter buttons beside them: outlined when off, yellow when on. The old plain `.check` style was removed.
+
+## F1 Academy and Formula E colors
+
+The user chose the colors. F1 Academy is solid British Racing Green (`--raw-green`, #1B5E3A, the old team brand green), the one color outside Ben's palette; it is used only for F1 Academy's tag and card bar. White text on it is 6.2:1. Formula E is black with a navy ring and white text, and a navy card bar (the same bar color as IndyCar). Navy on black is only 1.4:1, so the ring is subtle; the tag's white text carries the name.
+
+## Series names and counts follow the registry
+
+Text that names or counts the series ("eight racing series", the Home kicker, About's "Covers" line and story) is filled from `data/series.js` by `PP.util.seriesText()`, which `js/layout.js` runs on every page. Mark it with `data-series-count` (number as a word, `data-cap` to capitalize) or `data-series-list` (names joined with commas and "and", or the separator given as its value), and keep the current wording in the HTML as the fallback. Meta descriptions, the README and the caption prompt in `scripts/refresh.py` can't run script, so update them by hand when a series is added. The Home series grid is four columns, so eight series make two even rows.
+
+The Home Instagram card (text and tiles) stays on the original six series on purpose (user decision, 2026-12-04): it describes what @paceandpublish posts, which hasn't been confirmed to include F1 Academy or Formula E. Don't make it follow the registry.
