@@ -36,6 +36,7 @@ Series covered: **F1, F1 Academy, Formula E, MotoGP, WEC, NASCAR, IMSA, IndyCar.
 - **Two track photos** (Spa, Laguna Seca) still load from Wikimedia (`remote: true` in `data/photos.js`).
 - **IndyCar** has no results yet (dates only until times are published). Its photo (2023 Indy 500, added 2026-11-23) is in `data/photos.js`.
 - **Brand docs:** the `brand/` files in the team repo still describe the old green-and-asphalt brand.
+- **Automated updates without Claude Code:** proposed and set aside on 2026-12-10 (not built). The design, setup and the open question of who writes captions are in `docs/automation-options.md`.
 
 ## Publishing
 
