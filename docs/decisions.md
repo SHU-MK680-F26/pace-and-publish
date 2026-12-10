@@ -31,7 +31,6 @@ Series covered: **F1, F1 Academy, Formula E, MotoGP, WEC, NASCAR, IMSA, IndyCar.
 
 ## Open items
 
-- **Hero video size:** 17 MB, not yet compressed (needs `ffmpeg`). It only loads on large screens.
 - **Instagram feed:** Ben's follow card ships; the Behold feed slot is in `index.html`, commented out, with setup steps.
 - **IMSA:** results and session times come from results.imsa.com, which only lists events that have happened; next season's calendar can be hand-entered in `data/schedule-manual.js`. Headlines stay on sportscar365.com (www.imsa.com blocks scripts).
 - **Two track photos** (Spa, Laguna Seca) still load from Wikimedia (`remote: true` in `data/photos.js`).
@@ -79,3 +78,11 @@ The user chose the colors. F1 Academy is solid British Racing Green (`--raw-gree
 Text that names or counts the series ("eight racing series", the Home kicker, About's "Covers" line and story) is filled from `data/series.js` by `PP.util.seriesText()`, which `js/layout.js` runs on every page. Mark it with `data-series-count` (number as a word, `data-cap` to capitalize) or `data-series-list` (names joined with commas and "and", or the separator given as its value), and keep the current wording in the HTML as the fallback. Meta descriptions, the README and the caption prompt in `scripts/refresh.py` can't run script, so update them by hand when a series is added. The Home series grid is four columns, so eight series make two even rows.
 
 The Home Instagram card (text and tiles) stays on the original six series on purpose (user decision, 2026-12-04): it describes what @paceandpublish posts, which hasn't been confirmed to include F1 Academy or Formula E. Don't make it follow the registry.
+
+## 2026-12-10: Hero video compressed
+
+The Home hero video was re-encoded by Ben from 17 MB to 7.6 MB: still 1920 × 1080 H.264 at 60 fps and 23.7 seconds, now about 2.5 Mbps, with the file set up to start playing while it downloads. The file name and the Pexels credit are unchanged (the Pexels License allows edited versions). It still loads only on screens 1024 px or wider without reduced motion. The file includes a stereo audio track (about 0.5 MB) that the page never plays, because the video is muted.
+
+## 2026-12-10: `/update-site` skill for routine data updates
+
+The owner asked to automate bringing the site up to date. `.claude/skills/update-site/SKILL.md` runs the refresh (API captions off), the `/caption-headlines` procedure, `check.py` and a preview check, then reports what changed. It never commits. `scripts/data_status.py` counts each series' weekends, upcoming weekends, results, line-ups, headlines and uncaptioned headlines, before and after, and flags drops worth checking. It reads files only. Why: the refresh, captions and checks were always run together by hand, and a skill keeps the order and the review step the same for whoever runs it.

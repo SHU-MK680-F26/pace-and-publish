@@ -4,6 +4,8 @@ The website for **Pace & Publish**, a fictional motorsport brand and student pro
 
 It merges the four team sites (Ben, Evelin, Miranda, Sanith) into one. The originals are kept unchanged in [`archive/`](archive/).
 
+**Taking over the site?** Start with [docs/handoff.md](docs/handoff.md).
+
 ## Open it
 
 - **Double-click `index.html`.** It's plain HTML, CSS and JavaScript: no installs, no build step, no server, and it works offline. (The Racetracks "Detailed" map style is the only thing that needs a web address.)
@@ -32,7 +34,7 @@ data/         content, one file per type (series, news, terms, tactics, tracks, 
 data/generated/  written only by scripts/refresh.py: schedule, lineups, headlines
 assets/       images (photos, team, drivers, tracks, logo), video, fonts
 vendor/       Leaflet and the world outline for the track map
-scripts/      refresh.py (live data) · check.py (run before committing)
+scripts/      refresh.py (live data) · captions.py (headline captions) · data_status.py (counts per series) · check.py (run before committing)
 docs/         how to add content, data fields, brand, decisions, page template
 archive/      the four original sites, unchanged, for reference
 ```
@@ -40,7 +42,8 @@ archive/      the four original sites, unchanged, for reference
 ## Common jobs
 
 - **Add headlines or captions, a track, term, series, photo or page:** follow [docs/adding-content.md](docs/adding-content.md).
-- **Refresh schedules, results, line-ups and headlines:** `python3 scripts/refresh.py` (about four minutes; one request per second). Refresh only some series with `python3 scripts/refresh.py nascar indycar`. Then run **`/caption-headlines`** in Claude Code to write captions for new headlines (free; see [docs/adding-content.md](docs/adding-content.md#news-official-headlines)).
+- **Bring the site up to date:** in Claude Code, run **`/update-site`**. It refreshes the data, writes captions, runs the checks, previews the pages and reports what changed, without committing.
+- **The same by hand:** `python3 scripts/refresh.py` (about four minutes; one request per second). Refresh only some series with `python3 scripts/refresh.py nascar indycar`. Then run **`/caption-headlines`** in Claude Code to write captions for new headlines (free; see [docs/adding-content.md](docs/adding-content.md#news-official-headlines)).
 - **Before committing:** `python3 scripts/check.py`, then open a Learn page and check the browser console.
 
 ## Where the data comes from
@@ -48,6 +51,8 @@ archive/      the four original sites, unchanged, for reference
 | Series | Source | What we get |
 |---|---|---|
 | F1 | formula1.com | Schedule, session times, results, line-ups, headlines |
+| F1 Academy | f1academy.com | Calendar, session times, results, teams and drivers, headlines |
+| Formula E | fiaformulae.com | Calendar, race start times, results, drivers, headlines |
 | MotoGP | motogp.com | Weekend dates, line-ups, headlines (session times aren't readable) |
 | WEC | fiawec.com | Schedule, results by class, entry list, headlines |
 | NASCAR | cf.nascar.com (nascar.com's data host) | Cup schedule, session times, race results |
