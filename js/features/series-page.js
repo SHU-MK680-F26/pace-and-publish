@@ -200,9 +200,12 @@
     if (future.length) {
       var ul = el("ul", { className: "lineup-grid" });
       future.forEach(function (x) {
-        var f = U.firstStart(x);
+        // Same day logic as the Calendar: a timed session in the track's time zone; a date
+        // with no time (a session's `date`, or the weekend's `startDate`) as that calendar day.
+        var s0 = U.sessionsSorted(x)[0];
+        var day = s0 ? U.sessionDay(s0, x.timeZone || "UTC") : x.startDate ? U.dayMonth(U.dateOnlyMs(x.startDate), "UTC") : "";
         ul.appendChild(el("li", null, [
-          el("span", { className: "lineup-team", text: f ? U.dayMonth(f, x.timeZone || "UTC") + (x.season ? " · " + x.season : "") : "Date to be confirmed" }),
+          el("span", { className: "lineup-team", text: day ? day + (x.season ? " · " + x.season : "") : "Date to be confirmed" }),
           el("span", { className: "lineup-drivers", text: x.name || "" }),
           el("span", { className: "subtle small", style: "display:block", text: [x.circuit, x.country].filter(Boolean).join(", ") })
         ]));

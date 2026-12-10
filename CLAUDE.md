@@ -1,5 +1,7 @@
 # Pace & Publish site: working rules
 
+**New to this project? Read `docs/handoff.md` first.** It covers where things stand, how the site has been run (ask before any commit, push or merge; sourcing rules), known gotchas, checklists for adding series, features, tracks and pages, and a step-by-step guide to moving the site to your own GitHub repository and publishing it.
+
 Static site, no build step: plain HTML, CSS and classic `<script>` JavaScript (no modules, no `fetch` of local files) so every page works when opened by double-click (`file://`). Preview server: `.claude/launch.json` (port 8780). Read `docs/decisions.md` before changing structure; record new decisions there.
 
 ## Conventions
