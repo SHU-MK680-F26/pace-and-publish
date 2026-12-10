@@ -98,6 +98,7 @@ env -u ANTHROPIC_API_KEY python3 scripts/refresh.py --no-captions
 ## Open items and ideas
 
 - **Open items:** the list in `docs/decisions.md` (Instagram feed, IMSA future weekends, IndyCar results, old brand docs).
+- **Automating updates without Claude Code:** a GitHub Actions workflow that refreshes the data weekly and opens a pull request, so anyone with GitHub access can keep the site current. It was planned on 2026-12-10 and set aside, and it is not built. The unsolved part is who writes the captions without Claude. See `docs/automation-options.md` for the design, setup steps and caption options.
 - **Possible new series:** checked 2026-12-04, not started (the owner said "not now").
   - Formula 2 and Formula 3 (fiaformula2.com, fiaformula3.com): pages are server-rendered like formula1.com, with calendar, session times, latest results, drivers and news. The F1 fetcher could likely be adapted. F3 weekends have two qualifying sessions, a Sprint Race and a Feature Race.
   - WorldSBK (worldsbk.com): calendar dates, news and riders are in the page. Session times and results load only from an undocumented data feed (`api.pulselive.worldsbk.com`), the same situation as MotoGP, whose fetcher skips that feed. Using it would be a new decision.
